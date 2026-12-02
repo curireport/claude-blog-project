@@ -4,7 +4,7 @@
 <meta name="description" content="수능 백분위만 넣으면 150여 개 대학 2026학년도 입결과 비교해 안정·적정·소신·도전을 알려 주는 무료 자료집. 미래온 성장연구소 제공.">
 <meta property="og:title" content="대입 입결 자료집 (무료) | 미래온 성장연구소">
 <meta property="og:description" content="수능 백분위로 150여 개 대학 입결 비교 · 안정/적정/소신/도전 판정 · v1.0.14">
-<meta property="og:url" content="https://curireport.github.io/claude-blog-project/ipgyeol/"><meta property="og:type" content="website">
+<meta property="og:url" content="https://www.miraeonlab.kr/ipgyeol/"><meta property="og:type" content="website">
 <meta name="app-version" content="v1.0.14">
 <style>
 /* Layout: 수능 OMR 답안지 느낌. 왼쪽(모바일은 위) 내 성적 카드, 오른쪽 학과별 입결 카드 목록 */
@@ -250,7 +250,7 @@ a.btn{display:inline-block;color:var(--ink)}a.btn.primary{color:#fff}
       <ul><li>정시 가·나·다군 원서 조합 상담 (대학별 환산점수 함께 검토)</li><li>수시 학생부 분석·전형 선택 상담</li><li>학교·기관 진로 강의, 학부모 설명회</li></ul>
       <div class="cbtns"><a class="btn primary" data-gc="kakao-footer" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">카카오톡 채널로 상담 문의</a><a class="btn" data-gc="blog-footer" href="https://blog.naver.com/curireport" target="_blank" rel="noopener">네이버 블로그에서 입시 정보 보기</a></div>
       <div class="caution sm"><b>⚠ 이 자료집은 상담·진학 준비를 돕는 참고용입니다.</b> 판정 결과만으로 지원을 결정하지 마시고, 대학 모집요강과 입학처 자료를 꼭 함께 확인하세요.</div>
-      <div class="ver">대입 입결 자료집 웹 버전 v1.0.14 · 자료 업데이트 2026.11.20 · https://curireport.github.io/claude-blog-project/ipgyeol/<br>토스 앱·안드로이드 앱과 버전이 다를 수 있어요. 버전 번호가 높을수록 최신이에요.</div>
+      <div class="ver">대입 입결 자료집 웹 버전 v1.0.14 · 자료 업데이트 2026.11.20 · https://www.miraeonlab.kr/ipgyeol/<br>토스 앱·안드로이드 앱과 버전이 다를 수 있어요. 버전 번호가 높을수록 최신이에요.</div>
     </footer>
     </main>
   </div>
@@ -611,7 +611,7 @@ document.getElementById("blogBtn").onclick=function(){open(BLOG)};
 var MSG="수능 백분위만 넣으면 150여 개 대학 2026학년도 입결과 비교해 안정·적정·소신·도전을 알려 주는 무료 앱이에요. (토스 '입결자료집')";
 document.getElementById("shareBtn").onclick=function(){
   try{if(window.AIT&&AIT.Share){AIT.Share.createLink({path:"intoss://ipgyeol-jaryojip"}).then(function(l){return AIT.Share.sendMessage({message:MSG+"\n"+l})}).catch(function(){AIT.Share.sendMessage({message:MSG}).catch(function(){})});return}}catch(e){}
-  var b=this,t=MSG.replace(" (토스 '입결자료집')"," - 미래온 성장연구소")+"\nhttps://curireport.github.io/claude-blog-project/ipgyeol/";
+  var b=this,t=MSG.replace(" (토스 '입결자료집')"," - 미래온 성장연구소")+"\nhttps://www.miraeonlab.kr/ipgyeol/";
   if(navigator.share){navigator.share({title:"대입 입결 자료집",text:t}).catch(function(){});return}
   try{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();
   var o=b.textContent;b.textContent="소개 문구를 복사했어요";setTimeout(function(){b.textContent=o},2000)}catch(e){}
