@@ -12,7 +12,8 @@
 
 ## 웹사이트 (GitHub Pages, `docs/`)
 
-- `docs/index.html` — 미래온 성장연구소 홈페이지 (메인)
+- `docs/index.html` — 미래온 성장연구소 홈페이지 (메인, https://www.miraeonlab.kr)
+- `docs/CNAME` — 사용자 지정 도메인 설정 (www.miraeonlab.kr, 지우지 말 것)
 - `docs/check/` — 상담 전 자가진단 선택 페이지
 - `docs/teen.html`, `docs/univ.html`, `docs/parent.html` — 대상별 자가진단
 - `docs/ipgyeol/` — 입결 자료집
