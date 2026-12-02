@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미래온 성장연구소 | 심리 기반 진로·진학 상담과 강의</title>
+<meta name="description" content="청소년·대학생·학부모를 위한 심리 기반 진로·진학 컨설팅과 진로·인성·학습 강의. STRONG·MBTI 검사 해석, 고교학점제·입시 상담, 취업 코칭.">
+<meta property="og:title" content="미래온 성장연구소">
+<meta property="og:description" content="성적 너머의 성장, 결과 너머의 사람을 봅니다. 청소년·대학생·학부모 진로·진학 상담과 강의.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --navy: #1A3A8A;
+    --blue: #2D5BE3;
+    --sky: #EEF4FF;
+    --line: #E0E8F7;
+    --warm: #F5A623;
+    --warm-bg: #FFF8EC;
+    --ink: #1a1a2e;
+    --sub: #5a6072;
+    --bg: #F7F9FD;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: Pretendard, 'Malgun Gothic', '맑은 고딕', AppleSDGothicNeo, sans-serif;
+    font-size: 16px; line-height: 1.75; color: var(--ink); background: #fff;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* 헤더 */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--navy); }
+  .logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 800;
+  }
+  .logo small { display: block; font-size: 10px; font-weight: 600; color: #8a93ab; letter-spacing: 1px; line-height: 1; }
+  .menu { display: flex; gap: 26px; font-size: 14.5px; font-weight: 600; color: #404862; }
+  .menu a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: #fff; font-weight: 700; font-size: 14px;
+    padding: 9px 16px; border-radius: 999px;
+  }
+  .nav-cta:hover { background: var(--navy); }
+  .menu-btn { display: none; background: none; border: 0; font-size: 24px; color: var(--navy); cursor: pointer; }
+
+  /* 히어로 */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: #fff; padding: 96px 0 88px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(245,166,35,.35), transparent 70%);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .eyebrow { font-size: 13px; letter-spacing: 3px; color: #B3D4F5; font-weight: 700; margin-bottom: 16px; }
+  .hero h1 { font-size: 44px; line-height: 1.3; font-weight: 800; margin-bottom: 20px; }
+  .hero h1 em { font-style: normal; color: #FFD27A; }
+  .hero p { font-size: 18px; color: #D6E4FB; max-width: 620px; margin-bottom: 34px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 700; font-size: 15.5px; transition: .15s; }
+  .btn-kakao { background: #FEE500; color: #191919; }
+  .btn-kakao:hover { transform: translateY(-2px); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,.5); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+  .chip { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: 5px 14px; font-size: 13px; }
+
+  /* 섹션 공통 */
+  section { padding: 88px 0; }
+  section.alt { background: var(--bg); }
+  .sec-head { text-align: center; margin-bottom: 48px; }
+  .sec-label { color: var(--blue); font-weight: 800; font-size: 13px; letter-spacing: 2px; margin-bottom: 10px; }
+  .sec-head h2 { font-size: 32px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+  .sec-head p { color: var(--sub); margin-top: 12px; font-size: 16.5px; }
+
+  /* 철학 */
+  .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .about h2 { font-size: 30px; line-height: 1.45; font-weight: 800; margin-bottom: 20px; }
+  .about h2 span { color: var(--blue); }
+  .about p { color: var(--sub); margin-bottom: 14px; }
+  .hanja { display: inline-block; background: var(--warm-bg); color: #8a5300; font-weight: 700; padding: 2px 10px; border-radius: 8px; font-size: 14px; }
+  .values { display: grid; gap: 14px; }
+  .value { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; display: flex; gap: 16px; }
+  .value-ico { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: var(--sky); display: grid; place-items: center; font-size: 22px; }
+  .value b { display: block; font-size: 16.5px; margin-bottom: 2px; }
+  .value span { font-size: 14.5px; color: var(--sub); }
+
+  /* 대상별 */
+  .targets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .target { background: #fff; border-radius: 20px; border: 1px solid var(--line); padding: 30px 26px; display: flex; flex-direction: column; }
+  .target-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .target-emoji { font-size: 34px; }
+  .target h3 { font-size: 21px; font-weight: 800; }
+  .target h3 small { display: block; font-size: 13px; color: var(--sub); font-weight: 600; }
+  .target .lead { font-size: 15px; color: var(--sub); margin-bottom: 16px; }
+  .target ul { list-style: none; margin-bottom: 22px; flex: 1; }
+  .target li { font-size: 15px; padding: 7px 0 7px 24px; position: relative; border-bottom: 1px dashed var(--line); }
+  .target li:last-child { border-bottom: 0; }
+  .target li::before { content: "✓"; position: absolute; left: 2px; color: var(--blue); font-weight: 800; }
+  .target .more { font-weight: 700; color: var(--blue); font-size: 14.5px; }
+  .target .more:hover { text-decoration: underline; }
+
+  /* 강의 */
+  .lectures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .lecture { border-radius: 20px; padding: 30px 26px; color: #fff; }
+  .lecture.l1 { background: linear-gradient(160deg, #2D5BE3, #1A3A8A); }
+  .lecture.l2 { background: linear-gradient(160deg, #3BA47A, #1F6E52); }
+  .lecture.l3 { background: linear-gradient(160deg, #F0A23A, #C46F12); }
+  .lecture .tag { display: inline-block; background: rgba(255,255,255,.2); font-size: 12.5px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .lecture h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  .lecture p { font-size: 14.5px; opacity: .92; margin-bottom: 16px; }
+  .lecture ul { list-style: none; font-size: 14.5px; }
+  .lecture li { padding: 6px 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .lecture-note { text-align: center; margin-top: 30px; color: var(--sub); font-size: 15px; }
+  .lecture-note b { color: var(--ink); }
+
+  /* 차별점 */
+  .diffs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .diff { background: #fff; border-radius: 18px; padding: 26px 22px; border: 1px solid var(--line); text-align: center; }
+  .diff-ico { font-size: 34px; margin-bottom: 10px; }
+  .diff h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+  .diff p { font-size: 14px; color: var(--sub); }
+
+  /* 전문가 */
+  .expert { display: grid; grid-template-columns: 320px 1fr; gap: 44px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 40px; }
+  .expert-photo {
+    aspect-ratio: 4/5; border-radius: 18px;
+    background: linear-gradient(160deg, var(--sky), #dfe8fb);
+    display: grid; place-items: center; text-align: center; color: #8a93ab; font-size: 14px;
+  }
+  .expert-photo span { font-size: 56px; display: block; margin-bottom: 6px; }
+  .expert h3 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .expert .role { color: var(--blue); font-weight: 700; margin-bottom: 18px; }
+  .creds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .cred { background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 14.5px; font-weight: 600; }
+  .cred::before { content: "🎓 "; }
+  .quote { border-left: 4px solid var(--warm); padding: 6px 0 6px 16px; color: #4a4f60; font-size: 15.5px; }
+
+  /* 프로세스 */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+  .step { background: #fff; border-radius: 18px; padding: 24px 18px; border: 1px solid var(--line); position: relative; }
+  .step::before {
+    counter-increment: step; content: "STEP " counter(step);
+    display: block; font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .step h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+  .step p { font-size: 13.5px; color: var(--sub); }
+
+  /* 무료 도구 */
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .tool { display: flex; gap: 20px; align-items: center; background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 26px; transition: .15s; }
+  .tool:hover { border-color: var(--blue); box-shadow: 0 6px 24px rgba(45,91,227,.12); transform: translateY(-2px); }
+  .tool-ico { font-size: 40px; flex-shrink: 0; }
+  .tool h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .tool p { font-size: 14.5px; color: var(--sub); }
+  .tool .go { margin-left: auto; color: var(--blue); font-size: 22px; font-weight: 800; }
+  .tool-sub { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tool-sub a { font-size: 13px; font-weight: 700; background: var(--sky); color: var(--navy); padding: 4px 12px; border-radius: 999px; }
+  .tool-sub a:hover { background: var(--blue); color: #fff; }
+
+  /* FAQ */
+  .faq { max-width: 780px; margin: 0 auto; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 22px 20px; color: var(--sub); font-size: 15px; }
+
+  /* CTA */
+  .cta { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; text-align: center; border-radius: 28px; padding: 60px 30px; }
+  .cta h2 { font-size: 30px; font-weight: 800; margin-bottom: 12px; line-height: 1.4; }
+  .cta p { color: #D6E4FB; margin-bottom: 28px; }
+  .cta .hero-btns { justify-content: center; }
+
+  footer { background: #10183a; color: #9aa5c4; padding: 44px 0; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .foot b { color: #fff; font-size: 16px; display: block; margin-bottom: 6px; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-links a:hover { color: #fff; }
+  .copy { margin-top: 20px; font-size: 12.5px; color: #6b769a; }
+
+  /* 플로팅 카카오 */
+  .float-kakao {
+    position: fixed; right: 20px; bottom: 20px; z-index: 60;
+    background: #FEE500; color: #191919; font-weight: 800; font-size: 14px;
+    padding: 13px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  }
+
+  /* 반응형 */
+  @media (max-width: 960px) {
+    .targets, .lectures { grid-template-columns: 1fr; }
+    .diffs { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .about, .expert { grid-template-columns: 1fr; }
+    .expert-photo { max-width: 260px; }
+  }
+  @media (max-width: 760px) {
+    .menu, .nav-cta { display: none; }
+    .menu-btn { display: block; }
+    .menu.open {
+      display: flex; flex-direction: column; gap: 0;
+      position: absolute; top: 64px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line);
+    }
+    .menu.open a { padding: 14px 20px; border-top: 1px solid var(--line); }
+    .hero { padding: 64px 0 60px; }
+    .hero h1 { font-size: 31px; }
+    .hero p { font-size: 16px; }
+    section { padding: 64px 0; }
+    .sec-head h2, .about h2 { font-size: 25px; }
+    .tools { grid-template-columns: 1fr; }
+    .tool { flex-wrap: wrap; }
+    .creds { grid-template-columns: 1fr; }
+    .expert { padding: 26px; }
+    .cta h2 { font-size: 24px; }
+  }
+  @media (max-width: 480px) {
+    .diffs, .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <div class="logo-mark">溫</div>
+      <div>미래온 성장연구소<small>MIRAEON GROWTH LAB</small></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#about">연구소 소개</a>
+      <a href="#consult">상담 분야</a>
+      <a href="#lecture">강의·프로그램</a>
+      <a href="#expert">전문가</a>
+      <a href="#tools">무료 자료</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">상담 신청</a>
+    <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- 히어로 -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">MIRAEON GROWTH LAB · 未來溫</div>
+    <h1>성적 너머의 성장,<br><em>결과 너머의 사람</em>을 봅니다</h1>
+    <p>청소년·대학생·학부모를 위한 심리 기반 진로·진학 컨설팅.<br>
+      불안을 자극하기보다, 지금 내 자리에서 갈 수 있는 방향을 함께 찾습니다.</p>
+    <div class="hero-btns">
+      <a class="btn btn-kakao" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">💬 카카오톡으로 상담 문의</a>
+      <a class="btn btn-ghost" href="../index.html">🌱 3분 자가진단 해보기</a>
+    </div>
+    <div class="chips">
+      <span class="chip">STRONG 직업흥미검사 전문가</span>
+      <span class="chip">MBTI 전문가</span>
+      <span class="chip">임상심리학 석사</span>
+      <span class="chip">청소년 · 대학생 · 학부모</span>
+    </div>
+  </div>
+</div>
+
+<!-- 소개 -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="sec-label">ABOUT</div>
+      <h2>미래를 <span>따뜻하게</span> 준비하는 곳,<br>미래온 성장연구소</h2>
+      <p><span class="hanja">未來 + 溫</span>&nbsp; 미래온은 '미래(未來)'와 '따뜻할 온(溫)'을 담은 이름입니다.</p>
+      <p>진로와 입시는 정보만으로 풀리지 않습니다. 같은 정보를 받아도 아이마다, 가정마다 맞는 길이 다르기 때문입니다.
+        미래온은 임상심리를 바탕으로 <b>먼저 사람을 이해하고</b>, 그 위에 진로·진학 전략을 세웁니다.</p>
+      <p>중학생부터 대학생, 그리고 곁을 지키는 학부모까지 — 성장의 전 과정을 한 흐름으로 연결해 함께합니다.</p>
+    </div>
+    <div class="values">
+      <div class="value"><div class="value-ico">🧭</div><div><b>방향을 제시하는 상담</b><span>막연한 불안 대신, 지금 할 수 있는 다음 한 걸음을 구체적으로 정리합니다.</span></div></div>
+      <div class="value"><div class="value-ico">🔍</div><div><b>검사로 확인하는 자기이해</b><span>STRONG·MBTI 검사 결과를 숫자가 아닌 '나의 이야기'로 해석합니다.</span></div></div>
+      <div class="value"><div class="value-ico">🤝</div><div><b>학생과 부모를 함께</b><span>자녀와 부모의 시선을 연결해, 가정 안에서 대화가 이어지도록 돕습니다.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 대상별 상담 -->
+<section id="consult" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">CONSULTING</div>
+      <h2>누구를 위한 상담인가요?</h2>
+      <p>대상과 고민에 맞춰 상담의 초점을 달리합니다.</p>
+    </div>
+    <div class="targets">
+      <div class="target">
+        <div class="target-top"><div class="target-emoji">🎒</div><h3>청소년<small>중학생 ~ 고등학생</small></h3></div>
+        <p class="lead">하고 싶은 게 없다는 아이도, 너무 많은 아이도 괜찮습니다. 나를 아는 것부터 시작해요.</p>
+        <ul>
+          <li>진로 탐색 & 적성 발견</li>
+          <li>고교학점제 과목 선택 상담</li>
+          <li>생기부·학종·수시 전략</li>
+          <li>학습 습관 & 동기 코칭</li>
+          <li>STRONG·MBTI 검사 해석</li>
+        </ul>
+        <a class="more" href="../teen.html">청소년 자가진단 →</a>
+      </div>
+      <div class="target">
+        <div class="target-top"><div class="target-emoji">🎓</div><h3>대학생<small>재학생 · 졸업예정자 · 사회초년생</small></h3></div>
+        <p class="lead">전공과 진로가 어긋난 것 같을 때, 무엇부터 해야 할지 모를 때 방향을 함께 잡습니다.</p>
+        <ul>
+          <li>진로 방향 설정 & 진로 전환</li>
+          <li>취업 준비 전략 수립</li>
+          <li>자기소개서 & 면접 코칭</li>
+          <li>대학원·전문직 진로 고민</li>
+          <li>관계·불안·번아웃 등 심리 상담</li>
+        </ul>
+        <a class="more" href="../univ.html">대학생 자가진단 →</a>
+      </div>
+      <div class="target">
+        <div class="target-top"><div class="target-emoji">👨‍👩‍👧</div><h3>학부모<small>자녀의 진로·진학이 고민인 부모님</small></h3></div>
+        <p class="lead">부모의 불안이 줄어야 아이가 움직입니다. 자녀를 이해하는 법부터 입시 지원까지 함께합니다.</p>
+        <ul>
+          <li>자녀 기질·성향 이해</li>
+          <li>사춘기 자녀와의 대화법</li>
+          <li>입시 제도·전형 이해</li>
+          <li>학년별 진학 준비 로드맵</li>
+          <li>부모 마음 돌봄</li>
+        </ul>
+        <a class="more" href="../parent.html">학부모 자가진단 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 강의 -->
+<section id="lecture">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">LECTURE & PROGRAM</div>
+      <h2>학교·기관 강의 프로그램</h2>
+      <p>학생과 학부모 대상 특강부터 연속 프로그램까지, 기관 상황에 맞게 구성합니다.</p>
+    </div>
+    <div class="lectures">
+      <div class="lecture l1">
+        <span class="tag">진로</span>
+        <h3>나를 알고, 길을 그리다</h3>
+        <p>흥미·성격 검사를 활용해 스스로 진로를 설계하는 경험을 만듭니다.</p>
+        <ul>
+          <li>STRONG·MBTI 기반 자기이해 특강</li>
+          <li>고교학점제 과목 선택 가이드</li>
+          <li>학년별 진로·진학 로드맵</li>
+          <li>대학생 진로 설계 & 취업 준비</li>
+        </ul>
+      </div>
+      <div class="lecture l2">
+        <span class="tag">인성</span>
+        <h3>마음이 단단한 사람</h3>
+        <p>심리학을 바탕으로 자존감, 감정, 관계를 다루는 참여형 강의입니다.</p>
+        <ul>
+          <li>자존감 & 감정 다루기</li>
+          <li>또래 관계와 소통</li>
+          <li>스트레스·불안 관리</li>
+          <li>부모-자녀 대화법 (학부모)</li>
+        </ul>
+      </div>
+      <div class="lecture l3">
+        <span class="tag">학습</span>
+        <h3>스스로 공부하는 힘</h3>
+        <p>학습 유형을 진단하고, 나에게 맞는 공부 습관과 동기를 찾습니다.</p>
+        <ul>
+          <li>학습 유형 진단 & 공부법</li>
+          <li>시간 관리 & 계획 세우기</li>
+          <li>공부 동기 찾기 워크숍</li>
+          <li>시험 불안 다루기</li>
+        </ul>
+      </div>
+    </div>
+    <p class="lecture-note">대상·인원·시간에 맞춘 <b>맞춤 구성</b>이 가능합니다. 강의 문의는 카카오톡 채널로 남겨 주세요.</p>
+  </div>
+</section>
+
+<!-- 차별점 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">WHY MIRAEON</div>
+      <h2>미래온이 다른 이유</h2>
+    </div>
+    <div class="diffs">
+      <div class="diff"><div class="diff-ico">🧠</div><h3>심리 기반 상담</h3><p>임상심리 전공을 바탕으로 정보 전달이 아닌 '사람 이해'에서 출발합니다.</p></div>
+      <div class="diff"><div class="diff-ico">📊</div><h3>검사 활용</h3><p>STRONG·MBTI 검사로 막연한 느낌을 구체적인 언어로 바꿉니다.</p></div>
+      <div class="diff"><div class="diff-ico">🔗</div><h3>성장 전 과정 연결</h3><p>중학생부터 대학생까지, 학생과 부모를 한 흐름으로 바라봅니다.</p></div>
+      <div class="diff"><div class="diff-ico">🌤️</div><h3>불안 대신 방향</h3><p>겁주는 상담이 아니라, 지금 할 수 있는 일을 정리해 드립니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 전문가 -->
+<section id="expert">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">EXPERT</div>
+      <h2>함께할 전문가를 소개합니다</h2>
+    </div>
+    <div class="expert">
+      <div class="expert-photo"><div><span>🙂</span>프로필 사진 자리</div></div>
+      <div>
+        <h3>미래온 성장연구소 대표</h3>
+        <div class="role">진로·진학 컨설턴트 · 심리상담</div>
+        <div class="creds">
+          <div class="cred">임상심리학 석사</div>
+          <div class="cred">STRONG 직업흥미검사 전문가</div>
+          <div class="cred">MBTI 전문가</div>
+          <div class="cred">청소년·대학생·학부모 상담</div>
+        </div>
+        <p class="quote">"진로는 정답을 맞히는 일이 아니라, 나에게 맞는 답을 만들어 가는 과정입니다.
+          그 과정이 덜 외롭고 덜 불안하도록 곁에서 함께하겠습니다."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 프로세스 -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">PROCESS</div>
+      <h2>상담은 이렇게 진행됩니다</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>자가진단</h3><p>3분 체크로 지금 고민이 어느 영역인지 먼저 확인합니다.</p></div>
+      <div class="step"><h3>상담 문의</h3><p>카카오톡 채널로 대상과 고민을 간단히 남겨 주세요.</p></div>
+      <div class="step"><h3>사전 안내</h3><p>상담 방식과 일정, 필요한 검사를 안내해 드립니다.</p></div>
+      <div class="step"><h3>상담 · 검사</h3><p>검사 결과와 대화를 바탕으로 현재 상황을 함께 정리합니다.</p></div>
+      <div class="step"><h3>방향 정리</h3><p>앞으로의 실천 계획을 정리하고, 필요시 후속 상담을 이어갑니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 무료 자료 -->
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">FREE RESOURCES</div>
+      <h2>먼저 무료로 확인해 보세요</h2>
+      <p>상담 전, 혼자서도 해볼 수 있는 자료를 준비했습니다.</p>
+    </div>
+    <div class="tools">
+      <a class="tool" href="../index.html">
+        <div class="tool-ico">🌱</div>
+        <div>
+          <h3>상담 전 3분 자가진단</h3>
+          <p>청소년·대학생·학부모별 체크리스트로 지금 내 고민의 영역을 확인합니다. 응답은 저장되지 않습니다.</p>
+        </div>
+        <div class="go">→</div>
+      </a>
+      <a class="tool" href="../ipgyeol/">
+        <div class="tool-ico">📚</div>
+        <div>
+          <h3>입결 자료집</h3>
+          <p>대학별 입시 결과를 한곳에서 찾아볼 수 있는 웹 자료집입니다.</p>
+        </div>
+        <div class="go">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap faq">
+    <div class="sec-head">
+      <div class="sec-label">FAQ</div>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <details>
+      <summary>상담은 몇 학년부터 받는 게 좋을까요?</summary>
+      <p>정해진 시기는 없습니다. 다만 고교학점제 과목 선택을 앞둔 중3~고1 시기에 자기이해 상담을 받으면 과목 선택과 진로 방향을 함께 정리하기 좋습니다.</p>
+    </details>
+    <details>
+      <summary>아이가 하고 싶은 게 없다고 하는데, 상담이 도움이 될까요?</summary>
+      <p>네, 가장 많이 받는 고민 중 하나입니다. 흥미·성격 검사와 대화를 통해 아이가 미처 말로 하지 못한 관심사를 함께 찾아봅니다.</p>
+    </details>
+    <details>
+      <summary>STRONG 검사와 MBTI는 어떻게 다른가요?</summary>
+      <p>STRONG은 직업·활동에 대한 흥미를, MBTI는 성격 선호를 봅니다. 두 검사를 함께 보면 '무엇을 좋아하는지'와 '어떻게 일하는 사람인지'를 같이 이해할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>학부모만 상담받을 수도 있나요?</summary>
+      <p>가능합니다. 자녀 이해, 대화 방법, 입시 지원 방향 등 부모님 단독 상담도 진행합니다.</p>
+    </details>
+    <details>
+      <summary>상담 비용과 방식(대면·비대면)은 어떻게 되나요?</summary>
+      <p>대상과 상담 내용에 따라 달라집니다. 카카오톡 채널로 문의해 주시면 자세히 안내해 드립니다.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>혼자 고민하지 마세요.<br>방향은 함께 찾으면 됩니다.</h2>
+      <p>대상과 고민을 간단히 남겨 주시면 확인 후 안내해 드립니다.</p>
+      <div class="hero-btns">
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">💬 카카오톡 상담 문의</a>
+        <a class="btn btn-ghost" href="https://blog.naver.com/curireport" target="_blank" rel="noopener">📝 블로그 글 보러가기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <b>미래온 성장연구소</b>
+        심리 기반 진로·진학 컨설팅 · 진로·인성·학습 강의
+      </div>
+      <div class="foot-links">
+        <a href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">카카오톡 채널</a>
+        <a href="https://blog.naver.com/curireport" target="_blank" rel="noopener">네이버 블로그</a>
+        <a href="../index.html">자가진단</a>
+        <a href="../ipgyeol/">입결 자료집</a>
+      </div>
+    </div>
+    <div class="copy">© 미래온 성장연구소. All rights reserved.</div>
+  </div>
+</footer>
+
+<a class="float-kakao" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">💬 상담 문의</a>
+
+<script>
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+</script>
+</body>
+</html>
