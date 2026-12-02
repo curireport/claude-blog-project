@@ -180,6 +180,10 @@
   .price-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
   .amount { font-size: 30px; font-weight: 800; color: var(--blue); margin-bottom: 14px; }
   .amount small { font-size: 16px; margin-left: 2px; }
+  .amount em { display: block; font-style: normal; font-size: 13px; color: var(--sub); font-weight: 700; }
+  .time { font-size: 13.5px; font-weight: 700; color: var(--navy); background: var(--sky); display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .price-notes { list-style: none; margin-top: 24px; font-size: 14px; color: var(--sub); text-align: center; }
+  .price-notes li::before { content: "※ "; }
   .amount.todo { font-size: 18px; color: #d23b3b; background: #fff1f1; border-radius: 8px; padding: 6px 10px; display: inline-block; }
   .price-card ul { list-style: none; }
   .price-card li { font-size: 14.5px; color: var(--sub); padding: 6px 0 6px 20px; position: relative; border-top: 1px dashed var(--line); }
@@ -474,65 +478,57 @@
     <div class="sec-head">
       <div class="sec-label">PRICE</div>
       <h2>검사·상담 비용 안내</h2>
-      <p>부담 없는 검사부터 시작해, 필요한 만큼 상담을 이어갈 수 있습니다.</p>
+      <p>분야별 기본 상담료입니다. 필요한 만큼 상담을 이어갈 수 있습니다.</p>
     </div>
     <div class="prices">
-      <div class="price-card featured">
-        <span class="badge">첫 단계 추천</span>
-        <h3>STRONG 진로탐색검사</h3>
-        <div class="amount">6,000<small>원</small></div>
-        <ul>
-          <li>온라인 검사 (약 5분)</li>
-          <li>흥미 유형·적합 학과·직업 결과 제공</li>
-          <li>결과 해석은 상담으로 연결</li>
-        </ul>
+      <div class="price-card">
+        
+        <h3>진로·진학 컨설팅</h3>
+        <div class="time">⏱ 50분</div>
+        <div class="amount">70,000<small>원</small></div>
+        <ul><li>진로 탐색·적성 발견</li><li>고교학점제 과목 선택</li><li>학년별 진학 로드맵</li></ul>
       </div>
       <div class="price-card">
-        <h3>방향 정리 상담</h3>
-        <div class="amount todo">[금액 입력]</div>
-        <ul>
-          <li>20분 상담</li>
-          <li>현재 고민 정리 & 다음 단계 안내</li>
-          <li>[대면 / 비대면 여부 입력]</li>
-        </ul>
+        
+        <h3>취업·자소서·면접 코칭</h3>
+        <div class="time">⏱ 50분</div>
+        <div class="amount">70,000<small>원</small></div>
+        <ul><li>취업 준비 방향 설정</li><li>자기소개서 코칭</li><li>면접 준비</li></ul>
       </div>
       <div class="price-card">
-        <h3>청소년 진로·진학 컨설팅</h3>
-        <div class="amount todo">[금액 입력]</div>
-        <ul>
-          <li>[회차 · 시간 입력]</li>
-          <li>STRONG·MBTI 검사 해석 포함</li>
-          <li>과목 선택·학년별 로드맵</li>
-        </ul>
+        
+        <h3>심리·관계 상담</h3>
+        <div class="time">⏱ 50분</div>
+        <div class="amount">70,000<small>원</small></div>
+        <ul><li>대인관계·연애 고민</li><li>자존감·불안·번아웃</li><li>감정 정리와 대처</li></ul>
       </div>
       <div class="price-card">
+        
         <h3>학부모 상담</h3>
-        <div class="amount todo">[금액 입력]</div>
-        <ul>
-          <li>학부모 단독 / 자녀 동반 선택</li>
-          <li>[회차 · 시간 입력]</li>
-          <li>자녀 이해·대화법·입시 지원</li>
-        </ul>
+        <div class="time">⏱ 50분</div>
+        <div class="amount">70,000<small>원</small></div>
+        <ul><li>자녀 기질·성향 이해</li><li>자녀와의 대화법</li><li>입시·진로 지원 방향</li></ul>
+      </div>
+      <div class="price-card featured">
+        <span class="badge">검사로 시작하기</span>
+        <h3>STRONG 또는 MBTI 검사<br>+ 해석 상담</h3>
+        <div class="time">⏱ 80분</div>
+        <div class="amount">90,000<small>원</small><em>검사비 별도</em></div>
+        <ul><li>검사 실시 후 결과 해석</li><li>흥미·성격 기반 진로 방향</li><li>적합 학과·직업 탐색</li></ul>
       </div>
       <div class="price-card">
-        <h3>대학생 진로·연애 컨설팅</h3>
-        <div class="amount todo">[금액 입력]</div>
-        <ul>
-          <li>[회차 · 시간 입력]</li>
-          <li>진로 방향·취업 준비·자소서</li>
-          <li>관계·연애 패턴 상담</li>
-        </ul>
-      </div>
-      <div class="price-card">
+        
         <h3>학교·기관 강의</h3>
+        <div class="time">⏱ 대상·시간에 맞춰 구성</div>
         <div class="amount">별도 문의</div>
-        <ul>
-          <li>대상·인원·시간에 맞춰 구성</li>
-          <li>진로 · 인성 · 학습 분야</li>
-          <li>카카오톡·전화로 문의</li>
-        </ul>
+        <ul><li>진로 · 인성 · 학습 분야</li><li>학생·학부모 대상</li><li>카카오톡·전화로 문의</li></ul>
       </div>
     </div>
+    <ul class="price-notes">
+      <li>검사 종류, 버전에 따라 검사비에 차이가 있습니다.</li>
+      <li>자세한 비용은 카카오톡 문의 또는 전화로 안내해 드립니다.</li>
+      <li>다회기 패키지 및 학생 할인 여부는 별도 문의해 주세요.</li>
+    </ul>
   </div>
 </section>
 
@@ -590,7 +586,7 @@
     </details>
     <details>
       <summary>상담 비용과 방식(대면·비대면)은 어떻게 되나요?</summary>
-      <p>STRONG 진로탐색검사는 6,000원이며, 상담 비용은 위 '비용 안내'를 참고해 주세요. 진행 방식은 카카오톡이나 전화로 문의해 주시면 자세히 안내해 드립니다.</p>
+      <p>분야별 기본 상담은 50분 70,000원, 검사 + 해석 상담은 80분 90,000원(검사비 별도)입니다. 다회기 패키지·학생 할인과 진행 방식은 카카오톡이나 전화로 문의해 주시면 자세히 안내해 드립니다.</p>
     </details>
   </div>
 </section>
