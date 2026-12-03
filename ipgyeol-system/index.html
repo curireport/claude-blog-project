@@ -83,7 +83,7 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
 <header class="band top">
   <h1>입결 배치표 · 추천대학과 모의채점</h1>
   <p class="sub">학생 성적을 입력하면 입결자료집의 50%·70% 컷과 비교해 안정·적정·소신·위험으로 나눠요. 수시 교과·종합·지역인재와 정시를 함께 봐요.</p>
-  <span class="sample" id="srcNote">지금 보이는 대학과 수치는 가상의 예시 데이터예요. 아래 '입결 데이터 관리'에서 실제 자료로 바꿔 쓰세요.</span>
+  <span class="sample" id="srcNote">입결 데이터를 불러오는 중이에요…</span>
 </header>
 
 <div class="band" style="padding-top:8px">
@@ -94,7 +94,7 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
       <input id="s_name" placeholder="예: 김OO">
       <div class="row2">
         <div><label for="s_region">고교 소재지</label><select id="s_region"></select></div>
-        <div><label for="s_track">계열</label><select id="s_track"><option>자연</option><option>인문</option><option>전체</option></select></div>
+        <div><label for="s_track">계열</label><select id="s_track"><option>자연</option><option>인문</option><option>예체능</option><option>전체</option></select></div>
       </div>
       <fieldset><legend>수시 내신</legend>
         <div class="row2">
@@ -130,10 +130,12 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="bar">
       <label for="f_loc" style="margin:0">대학 소재지</label><select id="f_loc"></select>
+      <label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="f_qual" style="width:20px;min-height:20px"> 특별 자격 전형도 보기</label>
+      <label for="q" style="margin:0">검색</label><input id="q" placeholder="대학·모집단위·전형명" style="max-width:220px">
       <label for="f_gun" style="margin:0" class="jo">군</label><select id="f_gun" class="jo"><option value="">전체</option><option>가</option><option>나</option><option>다</option></select>
     </div>
     <p class="score" id="score"></p>
-    <div class="board" id="board"></div>
+    <div class="board" id="board"><div class="empty">입결 데이터를 불러오는 중이에요…</div></div>
   </main>
 </div>
 </div>
@@ -141,7 +143,7 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
 <section class="band" style="padding-top:0">
 <div class="wrap">
   <h2 id="tblTitle">상세 표</h2>
-  <div class="bar"><label for="q" style="margin:0">검색</label><input id="q" placeholder="대학·모집단위·전형명" style="max-width:320px"></div>
+  <p class="hint" id="more"></p>
   <div class="scroll"><table id="tbl"></table></div>
   <p class="hint" id="excl"></p>
 </div>
@@ -154,18 +156,22 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
     <ul class="rules">
       <li><b>수시 (교과·종합·지역인재)</b>: 내 등급이 50% 컷 이내면 안정, 70% 컷 이내면 적정, 70% 컷 + 소신폭 이내면 소신, 그 밖은 위험이에요.</li>
       <li><b>종합</b>은 서류 평가가 결과를 좌우하므로 등급 비교는 참고용이에요. 그래서 소신폭을 넓게 잡아요.</li>
-      <li><b>지역인재</b>는 고교 소재지가 대상 지역에 들어갈 때만 보여요.</li>
-      <li><b>수능최저</b>는 '3합7', '2합5', '2개 각3' 형식을 읽어요. 국·수·영·탐구 상위 1과목 등급으로 계산하고, 미충족이면 위험으로 내려요. 백분위로 넣은 과목은 등급으로 바꿔 계산해요 (96·89·77·60·40·23·11·4 기준 근사치).</li>
-      <li><b>정시 모의채점</b>: 국·수·탐구(2과목 평균) 백분위를 대학별 반영비율로 가중평균하고 영어 등급 감점을 빼요. 결과를 같은 기준의 50%·70% 컷과 비교해요. 대학 실제 환산식(표준점수·변환표준점수·가산점)과는 차이가 있어요.</li>
+      <li><b>지역인재</b>는 고교 소재지가 대상 지역에 들어갈 때만 보여요. 기본 데이터의 대상 지역은 대학 소재지가 속한 권역(충청·호남·대구경북·부울경·강원·제주)으로 채웠어요. 같은 시·도만 인정하는 대학도 있으니 요강을 꼭 확인하세요.</li>
+      <li><b>안정</b>은 50% 컷 이내이면서 70% 컷보다 수시 0.1등급, 정시 0.5점 이상 앞설 때예요. 자료마다 컷 정의가 달라 50% 컷이 70% 컷보다 낮게 적힌 경우도 있어서 둘 다 넘어야 안정으로 봐요.</li>
+      <li><b>특별 자격 전형</b>(농어촌·기회균형·특성화고·특기자 등)은 기본으로 숨기고, '특별 자격 전형도 보기'를 켜면 보여요.</li>
+      <li><b>50% 컷만 있는 모집단위</b>는 50% 컷을 기준선으로 써요. 수시는 0.3등급, 정시는 2점 이상 앞서야 안정으로 봐요.</li>
+      <li><b>수능최저</b>는 '3합7', '3개 합 7', '3개 영역 각 3등급' 같은 표기를 읽어요. 국·수·영·탐구 상위 1과목 등급으로 계산하고, 미충족이면 위험으로 내려요. 백분위로 넣은 과목은 등급으로 바꿔 계산해요 (96·89·77·60·40·23·11·4 기준 근사치).</li>
+      <li><b>정시 모의채점</b>: 국·수·탐구(2과목 평균) 백분위 평균을 컷과 비교해요. 대학이 반영비율을 적용한 컷을 발표했으면 그 비율로 가중평균하고, 영어 감점표가 있으면 빼요. 결과를 같은 기준의 50%·70% 컷과 비교해요. 대학 실제 환산식(표준점수·변환표준점수·가산점)과는 차이가 있어요.</li>
     </ul>
   </details>
   <details id="dataBox">
     <summary>입결 데이터 관리</summary>
+    <p>기본 데이터는 미래온 입결자료집(2026학년도, <code>docs/ipgyeol</code>)에서 수시 학생부교과·학생부종합과 정시 수능위주를 뽑은 거예요. 논술·실기 전형과 컷이 없는 모집단위는 뺐어요. 자료집을 고친 뒤 <code>python3 ipgyeol-system/build_data.py</code>를 실행하면 다시 만들어져요.</p>
     <p class="hint">엑셀에서 표를 통째로 복사해 붙여넣거나, CSV 파일을 고르면 이 브라우저에 저장돼요 (다른 기기·사람에게는 보이지 않아요). 첫 줄은 아래 양식의 열 이름이어야 해요.</p>
     <p><code id="hdr"></code></p>
     <div class="bar"><button type="button" id="copyTpl">양식 복사</button><label for="file" style="margin:0"><span class="hint">CSV 파일</span></label><input id="file" type="file" accept=".csv,.tsv,.txt" style="max-width:280px"></div>
-    <textarea id="paste" placeholder="엑셀에서 복사한 표를 여기에 붙여넣으세요"></textarea>
-    <div class="bar" style="margin-top:8px"><button type="button" id="apply">붙여넣은 표 적용</button><button type="button" id="restore">예시 데이터로 되돌리기</button></div>
+    <textarea id="paste" placeholder="엑셀에서 복사한 표를 여기에 붙여넣으세요 (기본 데이터 대신 이 브라우저에서만 써요)"></textarea>
+    <div class="bar" style="margin-top:8px"><button type="button" id="apply">붙여넣은 표 적용</button><button type="button" id="restore">기본 데이터로 되돌리기</button></div>
     <p class="msg" id="dataMsg" role="status"></p>
     <ul class="rules">
       <li><b>전형구분</b>: 교과 / 종합 / 정시. 지역인재 전형은 '지역인재' 열에 대상 지역을 '부산·울산·경남'처럼 적어요.</li>
@@ -178,7 +184,7 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
 
 <script>
 {
-const COLS=['대학','소재지','전형구분','전형명','모집단위','계열','모집인원','경쟁률','충원율','컷50','컷70','수능최저','지역인재','군','국비율','수비율','탐비율','영어감점'];
+const COLS=['대학','소재지','전형구분','전형명','모집단위','계열','모집인원','경쟁률','충원율','컷50','컷70','수능최저','지역인재','군','국비율','수비율','탐비율','영어감점','자격'];
 const REGIONS=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
 const ZN=['안정','적정','소신','위험'];
 const TABS=[['교과','수시 교과'],['종합','수시 종합'],['지역인재','지역인재'],['정시','정시 모의채점']];
@@ -186,7 +192,7 @@ const DEF={s_name:'',s_region:'부산',s_track:'자연',s_gyo:'2.35',s_jong:'2.6
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let rows=[],sampleText='',tab='교과',sortK=null,sortDir=1,usingSample=true;
+let rows=[],sampleText='',tab='교과',sortK=null,sortDir=1,usingSample=true;const LIMIT=300;
 
 function parse(text){
   text=text.replace(/^﻿/,'').replace(/\r\n?/g,'\n').trim();
@@ -212,9 +218,9 @@ function minCheck(rule,s){
   const gs=[gradeOf(s.kor),gradeOf(s.math),s.eng,tg.length?Math.min(...tg):null];
   if(gs.some(x=>x==null))return{ok:null,txt:'성적 입력 필요'};
   const so=[...gs].sort((a,b)=>a-b);
-  let m=rule.match(/(\d)\s*합\s*(\d+)/);
+  let m=rule.match(/(\d)\s*개?\s*(?:영역)?\s*합\s*(\d+)/);
   if(m){const n=+m[1],sum=so.slice(0,n).reduce((a,b)=>a+b,0);return{ok:sum<=+m[2],txt:`${n}합 ${sum}`}}
-  m=rule.match(/(\d)\s*개\s*각\s*(\d)/);
+  m=rule.match(/(\d)\s*개\s*(?:영역)?\s*각\s*(\d)/);
   if(m){const n=+m[1],ok=so.slice(0,n).every(x=>x<=+m[2]);return{ok,txt:`상위 ${n}개 ${so.slice(0,n).join('·')}등급`}}
   return{ok:null,txt:'직접 확인'};
 }
@@ -229,32 +235,36 @@ function jungScore(r,s){
   if(s.eng&&ded.length>=s.eng&&ded[s.eng-1]!=null)v-=ded[s.eng-1];
   return Math.round(v*100)/100;
 }
-function kind(r){if(r['전형구분']=='정시')return'정시';if(r['지역인재'])return'지역인재';return r['전형구분']=='종합'?'종합':'교과'}
+function kind(r){if(r._k)return r._k;return r._k=r['전형구분']=='정시'?'정시':r['지역인재']?'지역인재':r['전형구분']=='종합'?'종합':'교과'}
 function judge(r,s){
-  const k=kind(r),c50=num(r['컷50']),c70=num(r['컷70']);
-  const o={r,k,c50,c70,mine:null,diff:null,z:null,min:{ok:true,txt:''}};
-  if(c70==null)return o;
+  const k=kind(r),c50=num(r['컷50']),c70=num(r['컷70']),only50=c70==null,ref=c70??c50;
+  const o={r,k,c50,c70,ref,only50,mine:null,diff:null,z:null,min:{ok:true,txt:''}};
+  if(ref==null)return o;
   if(k=='정시'){
     o.mine=jungScore(r,s);if(o.mine==null)return o;
-    o.diff=Math.round((o.mine-c70)*100)/100;
-    o.z=(c50!=null&&o.mine>=c50)?0:o.mine>=c70?1:o.mine>=c70-s.wn?2:3;
+    o.diff=Math.round((o.mine-ref)*100)/100;
+    const top=Math.max(c50??ref,ref);
+    o.z=(only50?o.diff>=2:o.mine>=top&&o.diff>=.5)?0:o.diff>=0?1:o.diff>=-s.wn?2:3;
   }else{
     const jong=r['전형구분']=='종합';
     o.mine=jong?s.jong:s.gyo;if(o.mine==null)return o;
-    o.diff=Math.round((c70-o.mine)*100)/100;
-    o.z=(c50!=null&&o.mine<=c50)?0:o.mine<=c70?1:o.mine<=c70+(jong?s.wj:s.wg)?2:3;
+    o.diff=Math.round((ref-o.mine)*100)/100;
+    const top=Math.min(c50??ref,ref);
+    o.z=(only50?o.diff>=.3:o.mine<=top&&o.diff>=.1)?0:o.diff>=0?1:o.diff>=-(jong?s.wj:s.wg)?2:3;
     o.min=minCheck(r['수능최저'],s);
     if(o.min.ok===false)o.z=3;
   }
   return o;
 }
 function visible(s){
-  const loc=$('f_loc').value,gun=$('f_gun').value;let ex=0;
+  const loc=$('f_loc').value,gun=$('f_gun').value,q=$('q').value.trim();let ex=0;
   const list=rows.filter(r=>kind(r)==tab).filter(r=>{
+    if(r['자격']&&!$('f_qual').checked)return false;
+    if(q&&!(r['대학']+' '+r['모집단위']+' '+r['전형명']).includes(q))return false;
     if(s.track!='전체'&&r['계열']&&r['계열']!=s.track&&r['계열']!='공통')return false;
     if(loc&&r['소재지']!=loc)return false;
     if(tab=='정시'&&gun&&r['군']!=gun)return false;
-    if(tab=='지역인재'&&!String(r['지역인재']).split(/[·,\/ ]+/).includes(s.region)){ex++;return false}
+    if(r['지역인재']&&!String(r['지역인재']).split(/[·,\/ ]+/).includes(s.region)){ex++;return false}
     return true});
   return{list:list.map(r=>judge(r,s)),ex};
 }
@@ -272,22 +282,24 @@ function render(){
   else{const v=tab=='종합'?s.jong:s.gyo;$('score').innerHTML=v!=null?`비교 등급 <strong>${fmt(v)}</strong> · ${tab=='종합'?'전과목 등급 기준, 서류 평가는 별도예요.':'교과 반영 등급 기준'}`:'내신 등급을 넣으면 판정해요.'}
   const rule=[tab=='정시'?'50% 컷 이상':'50% 컷 이내',tab=='정시'?'70% 컷 이상':'70% 컷 이내',tab=='정시'?`70% 컷 −${s.wn}점까지`:`70% 컷 +${tab=='종합'?s.wj:s.wg}등급까지`,'그 밖 · 최저 미충족'];
   $('board').innerHTML=ZN.map((z,i)=>{
-    const g=list.filter(o=>o.z===i).sort((a,b)=>b.diff-a.diff);
-    const cards=g.slice(0,10).map(o=>`<div class="uc"><b>${esc(o.r['대학'])} ${esc(o.r['모집단위'])}${o.min.ok===false?'<span class="flag">최저 ✕</span>':''}</b><small>${esc(o.r['전형명'])}${tab=='정시'&&o.r['군']?' · '+esc(o.r['군'])+'군':''} · 70%컷 ${fmt(o.c70)}</small><small>${tab=='정시'?'내 점수':'내 등급'} ${fmt(o.mine)} <em>${sign(o.diff)}</em></small></div>`).join('');
+    const g=list.filter(o=>o.z===i).sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff));
+    const cards=g.slice(0,10).map(o=>`<div class="uc"><b>${esc(o.r['대학'])} ${esc(o.r['모집단위'])}${o.min.ok===false?'<span class="flag">최저 ✕</span>':''}</b><small>${esc(o.r['전형명'])}${tab=='정시'&&o.r['군']?' · '+esc(o.r['군'])+'군':''} · ${o.only50?'50%컷':'70%컷'} ${fmt(o.ref)}</small><small>${tab=='정시'?'내 점수':'내 등급'} ${fmt(o.mine)} <em>${sign(o.diff)}</em></small></div>`).join('');
     return`<div class="col" style="--c:var(--z${i})"><h3>${z}<span>${g.length}</span></h3><p class="rule">${rule[i]}</p>${cards||'<div class="empty">해당 없음</div>'}${g.length>10?`<div class="more">외 ${g.length-10}개는 아래 표에서</div>`:''}</div>`}).join('');
   const none=list.filter(o=>o.z==null).length;
   $('excl').textContent=[ex?`고교 소재지(${s.region})가 대상 지역이 아닌 지역인재 전형 ${ex}개는 뺐어요.`:'',none?`성적이 비어 판정하지 못한 ${none}개가 있어요.`:''].join(' ');
   table(list,s);
 }
 function table(list,s){
-  const q=$('q').value.trim();
   const J=tab=='정시';
-  const H=[['z','판정'],['대학','대학'],['소재지','소재지'],['전형명','전형명'],['모집단위','모집단위'],...(J?[['군','군']]:[]),['모집인원','인원',1],['경쟁률','경쟁률',1],['충원율','충원율(%)',1],['c50','50%컷',1],['c70','70%컷',1],['mine',J?'내 점수':'내 등급',1],['diff','여유',1],...(J?[]:[['min','수능최저']]),...(tab=='지역인재'?[['지역인재','대상 지역']]:[])];
-  let L=list.filter(o=>!q||[o.r['대학'],o.r['모집단위'],o.r['전형명']].join(' ').includes(q));
+  const has=k=>list.some(o=>o.r[k]);
+  const H=[['z','판정'],['대학','대학'],['소재지','소재지'],['전형명','전형명'],['모집단위','모집단위'],...(J?[['군','군']]:[]),['모집인원','인원',1],['경쟁률','경쟁률',1],...(has('충원율')?[['충원율','충원율(%)',1]]:[]),['c50','50%컷',1],['c70','70%컷',1],['mine',J?'내 점수':'내 등급',1],['diff','여유',1],...(J?[]:[['min','수능최저']]),...(tab=='지역인재'?[['지역인재','대상 지역']]:[]),...(has('자격')?[['자격','자격']]:[])];
+  let L=list.slice();
   const val=(o,k)=>k=='z'?(o.z??9):k=='min'?o.min.txt:['c50','c70','mine','diff'].includes(k)?o[k]:o.r[k];
   if(sortK){L.sort((a,b)=>{let x=val(a,sortK),y=val(b,sortK);const nx=num(x),ny=num(y);if(nx!=null&&ny!=null){x=nx;y=ny}return(x>y?1:x<y?-1:0)*sortDir})}
-  else L.sort((a,b)=>(a.z??9)-(b.z??9)||b.diff-a.diff);
-  $('tblTitle').textContent=`상세 표 · ${TABS.find(t=>t[0]==tab)[1]} ${L.length}개`;
+  else L.sort((a,b)=>(a.z??9)-(b.z??9)||Math.abs(a.diff)-Math.abs(b.diff));
+  const total=L.length;L=L.slice(0,LIMIT);
+  $('more').textContent=total>LIMIT?`${total}개 중 ${LIMIT}개만 보여요. 소재지·검색으로 좁히면 나머지도 볼 수 있어요.`:'';
+  $('tblTitle').textContent=`상세 표 · ${TABS.find(t=>t[0]==tab)[1]} ${total}개`;
   $('tbl').innerHTML=`<thead><tr>${H.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}" scope="col">${l}${sortK==k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${L.map(o=>`<tr>${H.map(([k,,n])=>{
     if(k=='z')return`<td>${o.z==null?'–':`<span class="pill" style="--c:var(--z${o.z})">${ZN[o.z]}</span>`}</td>`;
     if(k=='min')return`<td>${esc(o.r['수능최저']||'없음')}${o.min.txt?` <span class="hint">(${esc(o.min.txt)}${o.min.ok===false?' 미충족':o.min.ok?' 충족':''})</span>`:''}</td>`;
@@ -300,7 +312,7 @@ function load(o){Object.keys(DEF).forEach(k=>$(k).value=o[k]??DEF[k])}
 function fillLoc(){const v=$('f_loc').value;const L=[...new Set(rows.map(r=>r['소재지']).filter(Boolean))];$('f_loc').innerHTML='<option value="">전체</option>'+L.map(x=>`<option>${esc(x)}</option>`).join('');if(L.includes(v))$('f_loc').value=v}
 function setData(text,isSample){
   rows=parse(text);usingSample=isSample;fillLoc();
-  $('srcNote').textContent=isSample?'지금 보이는 대학과 수치는 가상의 예시 데이터예요. 아래 \'입결 데이터 관리\'에서 실제 자료로 바꿔 쓰세요.':`직접 넣은 입결 데이터 ${rows.length}행을 쓰고 있어요.`;
+  $('srcNote').textContent=isSample?`2026학년도 입결 ${rows.length.toLocaleString()}개 모집단위 · ${new Set(rows.map(r=>r['대학'])).size}개 대학 (미래온 입결자료집 기준). 지역인재 자격과 수능최저는 요강으로 한 번 더 확인하세요.`:`직접 넣은 입결 데이터 ${rows.length.toLocaleString()}행을 쓰고 있어요.`;
   render();
 }
 function applyText(text){
@@ -313,22 +325,22 @@ $('s_region').innerHTML=REGIONS.map(r=>`<option>${r}</option>`).join('');
 $('hdr').textContent=COLS.join(',');
 let saved=null;try{saved=JSON.parse(store.get('ipg_student')||'null')}catch(e){}
 load(saved||DEF);
-$('f').addEventListener('input',render);
+let qt;$('f').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,120)});
 $('f').addEventListener('submit',e=>e.preventDefault());
-['f_loc','f_gun'].forEach(id=>$(id).addEventListener('change',render));
-$('q').addEventListener('input',()=>render());
+['f_loc','f_gun','f_qual'].forEach(id=>$(id).addEventListener('change',render));
+$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,150)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;sortK=null;$('f_gun').value='';render()});
 $('tbl').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(sortK==k)sortDir=-sortDir;else{sortK=k;sortDir=['diff','경쟁률'].includes(k)?-1:1}render()});
 $('reset').addEventListener('click',()=>{load(DEF);render()});
 $('copyTpl').addEventListener('click',e=>copy(COLS.join(',')+'\n'+sampleText.split('\n').slice(1,3).join('\n'),$('dataMsg'),'양식과 예시 2줄을 복사했어요. 엑셀에 붙여넣어 쓰세요.'));
 $('apply').addEventListener('click',()=>{const t=$('paste').value;if(t.trim())applyText(t);else $('dataMsg').textContent='붙여넣은 표가 없어요.'});
-$('restore').addEventListener('click',()=>{store.del('ipg_data');setData(sampleText,true);$('dataMsg').textContent='예시 데이터로 되돌렸어요.'});
+$('restore').addEventListener('click',()=>{store.del('ipg_data');setData(sampleText,true);$('dataMsg').textContent='기본 데이터로 되돌렸어요.'});
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(_){t=new TextDecoder('euc-kr').decode(buf)}applyText(t)});
 $('copyRes').addEventListener('click',()=>{
   const s=student();const lines=[`[${s.name||'학생'} 상담 결과] 고교 ${s.region} · ${s.track} · 교과 ${fmt(s.gyo)} · 전과목 ${fmt(s.jong)} · 국 ${s.kor??'–'} 수 ${s.math??'–'} 영 ${s.eng??'–'}등급 탐 ${s.t1??'–'}/${s.t2??'–'}`];
   const keep=tab;
-  for(const [k,l] of TABS){tab=k;const {list}=visible(s);lines.push('',`■ ${l}`);ZN.forEach((z,i)=>{const g=list.filter(o=>o.z===i).sort((a,b)=>b.diff-a.diff);if(g.length)lines.push(`${z}: `+g.map(o=>`${o.r['대학']} ${o.r['모집단위']}(${o.r['전형명']}${k=='정시'&&o.r['군']?', '+o.r['군']+'군':''})`).join(', '))})}
-  tab=keep;if(usingSample)lines.push('','※ 예시 데이터 기준');
+  for(const [k,l] of TABS){tab=k;const {list}=visible(s);lines.push('',`■ ${l}`);ZN.forEach((z,i)=>{const g=list.filter(o=>o.z===i).sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff));if(g.length)lines.push(`${z} (${g.length}개 중 기준선에 가까운 10개): `+g.slice(0,10).map(o=>`${o.r['대학']} ${o.r['모집단위']}(${o.r['전형명']}${k=='정시'&&o.r['군']?', '+o.r['군']+'군':''})`).join(', '))})}
+  tab=keep;lines.push('',usingSample?'※ 2026학년도 입결 기준, 지역인재 자격·수능최저는 요강 확인 필요':'※ 직접 넣은 입결 데이터 기준');
   copy(lines.join('\n'),$('copyMsg'),'전형별 결과를 복사했어요. 상담 기록이나 문자에 붙여넣으세요.');
 });
 
