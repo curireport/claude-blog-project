@@ -85,8 +85,16 @@ button.sm{min-height:36px;padding:4px 10px;font-size:14px}
 .gzh span{color:var(--ink);font-weight:500}
 .gi{display:flex;gap:8px;justify-content:space-between;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 8px;margin-top:6px}
 .gi button{flex:none}
+.slots.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ph .hint{flex:1}
+.wl{padding-left:18px;margin:10px 0 0}
+.wl:empty{display:none}
+.srow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-top:1px solid var(--line);padding-top:6px}
+.srow b{font-size:15px;line-height:1.3}.srow small{font-size:13px;color:var(--mute)}
+.slot .tag{margin-left:0}
+button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:1000px){.tpls,.gcols{grid-template-columns:minmax(0,1fr)}.gsplit{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.slots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.slots,.slots.six{grid-template-columns:minmax(0,1fr)}}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
@@ -165,6 +173,23 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
     </div>
     <p class="score" id="score"></p>
     <div class="board" id="board"><div class="empty">입결 데이터를 불러오는 중이에요…</div></div>
+    <section id="susiBox" hidden>
+      <h2 style="margin-top:28px">수시 6장 지원 전략</h2>
+      <p class="hint" style="margin-top:-6px">수시는 교과·종합·지역인재를 합쳐 6장까지 지원해요. 위 소재지·검색·계열·특별 자격 조건이 그대로 적용돼요.</p>
+      <div class="plan card">
+        <div class="ph"><b>내 수시 계획</b><span class="hint" id="sStat"></span><button type="button" class="sm" id="sClear">계획 비우기</button></div>
+        <div class="slots six" id="sSlots"></div>
+        <ul class="msg warn wl" id="sWarn" role="status"></ul>
+      </div>
+      <h3 class="h3">유형별 후보 수</h3><div class="scroll" style="max-width:520px;margin-bottom:20px"><table id="sSum"></table></div>
+      <h3 class="h3">추천 배분</h3>
+      <div class="bar"><label for="s_mode" style="margin:0">유형</label><select id="s_mode"><option value="mix">교과·종합·지역인재 섞어서</option><option value="교과">교과만</option><option value="종합">종합만</option><option value="지역인재">지역인재만</option></select>
+        <label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="s_nomin" style="width:20px;min-height:20px"> 수능최저 없는 전형만</label></div>
+      <p class="hint" style="margin:0 0 8px">판정마다 대표 여유(소신은 소신폭의 절반만큼 부족, 적정 +0.05등급, 안정 +0.2등급)에 가까운 곳부터 고르고, 한 대학은 한 번만 넣어요. '섞어서'는 판정마다 교과·종합·지역인재를 번갈아 골라요. 수능최저 미충족은 위험으로 판정돼서 들어가지 않아요.</p>
+      <div class="tpls" id="sTpl"></div>
+      <h3 class="h3" style="margin-top:20px">유형별 후보 <span class="hint">판정마다 대표 여유에 가까운 4곳</span></h3>
+      <div class="gcols" id="sCols"></div>
+    </section>
     <section id="gunBox" hidden>
       <h2 style="margin-top:28px">가·나·다군 지원 전략</h2>
       <p class="hint" style="margin-top:-6px">정시는 군마다 한 곳씩, 모두 세 곳에 지원해요. 위 소재지·검색·계열 조건이 그대로 적용돼요(군 선택은 무시).</p>
@@ -174,10 +199,10 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
         <p class="msg warn" id="planWarn" role="status"></p>
       </div>
       <h3 class="h3">군별 후보 수</h3><div class="scroll" style="max-width:520px;margin-bottom:20px"><table id="gunSum"></table></div>
-      <div><div><h3 class="h3">추천 조합</h3><p class="hint" style="margin:0 0 8px">조합 틀은 고정이고, 각 판정을 어느 군에 둘지는 후보가 많은 쪽으로 자동 배치해요. 학과는 그 판정 안에서 기준선에 가장 가까운(가장 높은) 곳이에요.</p></div>
+      <div><div><h3 class="h3">추천 조합</h3><p class="hint" style="margin:0 0 8px">조합 틀은 고정이고, 각 판정을 어느 군에 둘지는 후보가 많은 쪽으로 자동 배치해요. 학과는 판정마다 대표 여유(소신 −1, 적정 +0.5, 안정 +2, 백분위 기준)에 가까운 곳이에요.</p></div>
       </div>
       <div class="tpls" id="tpl"></div>
-      <h3 class="h3" style="margin-top:20px">군별 후보 <span class="hint">판정마다 기준선에 가까운 4곳</span></h3>
+      <h3 class="h3" style="margin-top:20px">군별 후보 <span class="hint">판정마다 대표 여유에 가까운 4곳</span></h3>
       <div class="gcols" id="gunCols"></div>
     </section>
   </main>
@@ -398,6 +423,7 @@ function render(){
   $('excl').textContent=[ex?`고교 소재지(${s.region})가 대상 지역이 아닌 지역인재 전형 ${ex}개는 뺐어요.`:'',na?`원문 값 확인이 필요하거나 컷 종류가 불분명한 ${na}개는 판정하지 않았어요(표 맨 아래).`:'',none?`성적이 비어 판정하지 못한 ${none}개가 있어요.`:''].join(' ');
   table(list,s);
   renderGun(s);
+  renderSusi(s);
 }
 function table(list,s){
   const J=tab=='정시';
@@ -450,13 +476,16 @@ $('tbl').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)ret
 // ── 가·나·다군 지원 전략
 const GUNS=['가','나','다'];
 const TPL=[['공격형',[2,2,1],'두 군은 소신, 한 군은 적정으로 써요. 추가 합격 가능성까지 보는 전략이에요.'],['균형형',[2,1,0],'소신·적정·안정을 한 장씩 써요. 가장 흔한 조합이에요.'],['안정형',[1,0,0],'한 군만 적정, 나머지는 안정으로 써요. 재수를 피하고 싶을 때 써요.']];
-const pkey=o=>[o.r['대학'],o.r['모집단위'],o.r['전형명'],o.r['군']].join('|');
+const pkey=o=>[o.r['대학'],o.r['모집단위'],o.r['전형명'],o.r['군'],o.r['전형구분'],o.r['컷50'],o.r['컷70']].join('|');
+// 전략 추천용 정렬: 판정마다 대표 여유값(target)에 가까운 순. 경계에 붙은 곳(안정 +0.00, 소신 −0.01)이 먼저 뽑히지 않게 함
+function tgt(o,s){const S=o.k!='정시';if(o.z===2)return-(S?(o.r['전형구분']=='종합'?s.wj:s.wg):s.wn)/2;if(o.z===1)return S?.05:.5;if(o.z===0)return S?.2:2;return 0}
+const byTgt=s=>(a,b)=>Math.abs((a.diff??0)-tgt(a,s))-Math.abs((b.diff??0)-tgt(b,s));
 let plan={};try{plan=JSON.parse(store.get('ipg_plan')||'{}')||{}}catch(e){plan={}}
 const savePlan=()=>store.set('ipg_plan',JSON.stringify(plan));
 function perms(a){if(a.length<2)return[a];return a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]))}
 function gunData(s){
   const keep=$('f_gun').value;$('f_gun').value='';const {list}=visible(s);$('f_gun').value=keep;
-  const G={};for(const g of GUNS){G[g]=ZN.map((_,i)=>list.filter(o=>o.r['군']==g&&o.z===i).sort(close))}
+  const G={};for(const g of GUNS){G[g]=ZN.map((_,i)=>list.filter(o=>o.r['군']==g&&o.z===i).sort(byTgt(s)))}
   return{G,all:list};
 }
 function bestAssign(G,zones){
@@ -502,6 +531,66 @@ $('gunBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else return;
   savePlan();renderGun(student());
 });
+// ── 수시 6장 지원 전략 (교과·종합·지역인재)
+const STYPES=[['교과','교과'],['종합','종합'],['지역인재','지역인재']];
+const STPL=[['상향형',[3,2,1],'소신 3·적정 2·안정 1. 정시도 준비하는 학생에게 맞아요.'],['균형형',[2,2,2],'소신·적정·안정을 2장씩 써요. 가장 흔한 배분이에요.'],['안정형',[1,2,3],'소신 1·적정 2·안정 3. 수시로 끝내고 싶을 때 써요.']];
+let splan=[];try{splan=JSON.parse(store.get('ipg_splan')||'[]');if(!Array.isArray(splan))splan=[]}catch(e){splan=[]}
+const saveS=()=>store.set('ipg_splan',JSON.stringify(splan));
+const stype=o=>o.k=='지역인재'?`지역인재·${o.r['전형구분']}`:o.k;
+function listFor(k,s){const keep=tab;tab=k;const r=visible(s).list;tab=keep;return r}
+function susiData(s){
+  const L={};for(const [k] of STYPES)L[k]=listFor(k,s);
+  const all=[].concat(...STYPES.map(([k])=>L[k]));
+  const Z={};for(const [k] of STYPES)Z[k]=ZN.map((_,i)=>L[k].filter(o=>o.z===i).sort(byTgt(s)));
+  return{L,Z,all};
+}
+function fillTpl(Z,counts,mode,noMin){const srt=byTgt(student());
+  const types=mode=='mix'?STYPES.map(t=>t[0]):[mode];const used=new Set(),out=[];
+  for(const z of [2,1,0]){const need=counts[2-z];if(!need)continue;
+    // 섞어서: 유형별 후보를 번갈아 하나씩 (교과→종합→지역인재), 한 유형만 있으면 그 유형으로 채움
+    const ok=o=>(!noMin||!o.r['수능최저']||/없/.test(o.r['수능최저']))&&!used.has(o.r['대학']);
+    const pools=types.map(t=>Z[t][z].slice().sort(srt));let n=0,guard=0;
+    while(n<need&&guard++<500){let got=false;for(const pl of pools){if(n>=need)break;const i=pl.findIndex(ok);if(i<0)continue;const o=pl.splice(i,1)[0];used.add(o.r['대학']);out.push(o);n++;got=true}if(!got)break}
+    if(n<need)return{out,short:true}}
+  return{out,short:false};
+}
+function sCard(o){return`${pill(o.z)} <span class="tag">${esc(stype(o))}</span><b>${esc(o.r['대학'])} ${esc(o.r['모집단위'])}</b><small>${esc(o.r['전형명'])} · ${esc(o.baseL)} ${fmt(o.base,2)} · 내 ${fmt(o.mine,2)} (${sign(o.diff,2)})${o.r['수능최저']&&!/없/.test(o.r['수능최저'])?` · 최저 ${esc(o.r['수능최저'])}${o.min.ok===false?' ✕':o.min.ok?' ✓':''}`:''}</small>`}
+function renderSusi(s){
+  const box=$('susiBox');if(tab=='정시'){box.hidden=true;return}box.hidden=false;
+  const {Z,all}=susiData(s),byKey=new Map(all.map(o=>[pkey(o),o]));
+  const mode=$('s_mode').value,noMin=$('s_nomin').checked;
+  const picks=splan.map(k=>[k,byKey.get(k)]);
+  $('sSlots').innerHTML=Array.from({length:6},(_,i)=>{const p=picks[i];if(!p)return`<div class="slot"><div class="sh">${i+1}</div><small>후보에서 담아 주세요</small></div>`;
+    const [k,o]=p;return`<div class="slot"><div class="sh">${i+1}</div>${o?sCard(o):`<small>지금 조건에 없는 학과예요 (${esc(k.split('|').slice(0,2).join(' '))})</small>`}<button type="button" class="sm" data-sun="${esc(k)}">빼기</button></div>`}).join('');
+  const os=picks.map(p=>p[1]).filter(Boolean),cnt=ZN.map((_,i)=>os.filter(o=>o.z===i).length);
+  const tc={};os.forEach(o=>tc[stype(o)]=(tc[stype(o)]||0)+1);
+  const mins=os.filter(o=>o.r['수능최저']&&!/없/.test(o.r['수능최저']));
+  $('sStat').textContent=os.length?`${os.length}/6장 · ${ZN.map((z,i)=>cnt[i]?`${z} ${cnt[i]}`:'').filter(Boolean).join(' · ')} · ${Object.entries(tc).map(([t,n])=>`${t} ${n}`).join(' · ')}`:'';
+  const w=[];
+  if(os.length>=4&&!cnt[0])w.push('안정 지원이 없어요. 6장 모두 떨어질 수 있어요.');
+  if(cnt[0]>=4)w.push('안정이 많아요. 수시에 합격하면 정시에 지원할 수 없으니(수시 납치), 정시 탭에서 갈 수 있는 수준과 비교해 보세요.');
+  if(cnt[3])w.push(`위험 판정이 ${cnt[3]}장 있어요${os.some(o=>o.min.ok===false)?' (수능최저 미충족 포함)':''}.`);
+  if(mins.length)w.push(`수능최저가 있는 전형이 ${mins.length}장이에요. 수능 성적에 따라 서류·교과와 상관없이 불합격될 수 있어요.`);
+  if(tc['종합']||tc['지역인재·종합'])w.push('종합전형은 등급 비교가 참고용이에요. 생기부 경쟁력으로 한 번 더 판단하세요.');
+  if(splan.length>=6)w.push('6장을 모두 채웠어요. 바꾸려면 먼저 하나를 빼 주세요.');
+  $('sWarn').innerHTML=w.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('sSum').innerHTML=`<thead><tr><th>유형</th>${ZN.map((z,i)=>`<th class="n" style="color:var(--z${i})">${z}</th>`).join('')}<th class="n">합계</th></tr></thead><tbody>${STYPES.map(([k,l])=>`<tr><td><b>${l}</b></td>${Z[k].map(a=>`<td class="n">${a.length}</td>`).join('')}<td class="n">${Z[k].reduce((t,a)=>t+a.length,0)}</td></tr>`).join('')}</tbody>`;
+  $('sTpl').innerHTML=STPL.map(([nm,c,desc],ti)=>{const {out,short}=fillTpl(Z,c,mode,noMin);
+    return`<div class="tc"><h4>${nm}</h4><p class="hint">${desc}</p>${out.map(o=>`<div class="srow">${sCard(o)}</div>`).join('')}${short?'<p class="empty">이 조건에서는 후보가 모자라 다 채우지 못했어요.</p>':''}${out.length?`<button type="button" class="sm" data-stpl="${ti}">이 배분 담기</button>`:''}</div>`}).join('');
+  const inPlan=new Set(splan);
+  $('sCols').innerHTML=STYPES.map(([k,l])=>`<div class="gc"><h4>${l} <span class="hint">${Z[k].reduce((t,a)=>t+a.length,0)}개</span></h4>${[2,1,0].map(z=>{const a=Z[k][z].filter(o=>!noMin||!o.r['수능최저']||/없/.test(o.r['수능최저']));
+    return`<div class="gz" style="--c:var(--z${z})"><div class="gzh">${ZN[z]} <span>${a.length}</span></div>${a.slice(0,4).map(o=>{const key=pkey(o),on=inPlan.has(key);return`<div class="gi"><div><b>${esc(o.r['대학'])} ${esc(o.r['모집단위'])}</b><small>${esc(o.r['전형명'])} · ${esc(o.baseL)} 대비 ${sign(o.diff,2)}${o.r['수능최저']&&!/없/.test(o.r['수능최저'])?' · 최저 있음':''}</small></div><button type="button" class="sm${on?' on':''}" data-spk="${esc(key)}" aria-pressed="${on}"${!on&&splan.length>=6?' disabled':''}>${on?'담음':'담기'}</button></div>`}).join('')||'<div class="empty">후보 없음</div>'}</div>`}).join('')}<p class="hint">위험 ${Z[k][3].length}개는 해당 탭의 표에서 볼 수 있어요.</p></div>`).join('');
+  box._Z=Z;
+}
+$('susiBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.spk){const k=b.dataset.spk,i=splan.indexOf(k);if(i>=0)splan.splice(i,1);else if(splan.length<6)splan.push(k)}
+  else if(b.dataset.sun){splan=splan.filter(k=>k!==b.dataset.sun)}
+  else if(b.dataset.stpl){const {out}=fillTpl($('susiBox')._Z,STPL[+b.dataset.stpl][1],$('s_mode').value,$('s_nomin').checked);splan=out.map(pkey)}
+  else if(b.id=='sClear'){splan=[]}
+  else return;
+  saveS();renderSusi(student());
+});
+['s_mode','s_nomin'].forEach(id=>$(id).addEventListener('change',()=>renderSusi(student())));
 $('reset').addEventListener('click',()=>{load(DEF);render()});
 $('copyTpl').addEventListener('click',e=>copy(COLS.join(',')+'\n'+sampleText.split('\n').slice(1,3).join('\n'),$('dataMsg'),'양식과 예시 2줄을 복사했어요. 엑셀에 붙여넣어 쓰세요.'));
 $('apply').addEventListener('click',()=>{const t=$('paste').value;if(t.trim())applyText(t);else $('dataMsg').textContent='붙여넣은 표가 없어요.'});
@@ -511,6 +600,9 @@ $('copyRes').addEventListener('click',()=>{
   const s=student();const lines=[`[${s.name||'학생'} 상담 결과] 고교 ${s.region} · ${s.track} · 교과 ${fmt(s.gyo)} · 전과목 ${fmt(s.jong)} · 국 ${s.kor??'–'} 수 ${s.math??'–'} 영 ${s.eng??'–'}등급 탐 ${s.t1??'–'}/${s.t2??'–'}`];
   const keep=tab;
   for(const [k,l] of TABS){tab=k;const {list}=visible(s);lines.push('',`■ ${l}`);ZN.forEach((z,i)=>{const g=list.filter(o=>o.z===i).sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff));if(g.length)lines.push(`${z} (${g.length}개 중 기준선에 가까운 10개): `+g.slice(0,10).map(o=>`${o.r['대학']} ${o.r['모집단위']}(${o.r['전형명']}${k=='정시'&&o.r['군']?', '+o.r['군']+'군':''})`).join(', '))})}
+  {const {Z,all}=susiData(s),byKey=new Map(all.map(o=>[pkey(o),o]));const pl=splan.map(k=>byKey.get(k)).filter(Boolean);
+    lines.push('','■ 수시 6장 전략',...(pl.length?['내 수시 계획: '+pl.map(o=>`[${ZN[o.z]}·${stype(o)}] ${o.r['대학']} ${o.r['모집단위']}(${o.r['전형명']})`).join(' / ')]:[]),'유형별 후보 수: '+STYPES.map(([k,l])=>`${l} `+ZN.map((z,i)=>`${z} ${Z[k][i].length}`).join('·')).join(' | '));
+    STPL.forEach(([nm,c])=>{const {out}=fillTpl(Z,c,$('s_mode').value,$('s_nomin').checked);if(out.length)lines.push(`${nm}: `+out.map(o=>`${ZN[o.z]} ${o.r['대학']} ${o.r['모집단위']}(${stype(o)})`).join(' / '))})}
   tab='정시';{const {G,all}=gunData(s),byKey=new Map(all.map(o=>[pkey(o),o]));const pl=GUNS.map(g=>{const o=plan[g]&&byKey.get(plan[g]);return o?`${g}군 [${ZN[o.z]}] ${o.r['대학']} ${o.r['모집단위']}`:''}).filter(Boolean);
     lines.push('','■ 정시 가·나·다군 전략',...(pl.length?['내 지원 계획: '+pl.join(' / ')]:[]),'군별 후보 수: '+GUNS.map(g=>`${g}군 `+ZN.map((z,i)=>`${z} ${G[g][i].length}`).join('·')).join(' | '));
     TPL.forEach(([nm,zones])=>{const p=bestAssign(G,zones);if(p)lines.push(`${nm}: `+p.map((z,i)=>{const o=G[GUNS[i]][z][0];return`${GUNS[i]}군 ${ZN[z]} ${o.r['대학']} ${o.r['모집단위']}`}).join(' / '))})}
