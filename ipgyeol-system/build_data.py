@@ -93,7 +93,8 @@ for r, (b50, b70, flag) in zip(data, basis):
         continue
     name = r.get("name") or ""
     reg = region_of(r["univ"], r.get("dept"))
-    regional = target_of(reg) if REGIONAL.search(name) else ""
+    # 1.0.15부터 학과명에 "(지역인재)"가 붙은 모집단위도 지역인재로 본다
+    regional = target_of(reg) if REGIONAL.search(name) or "(지역인재)" in (r.get("dept") or "") else ""
     out.append({
         "대학": r["univ"], "소재지": reg, "전형구분": gubun, "전형명": name, "모집단위": r.get("dept", ""),
         "계열": r.get("field") or "", "모집인원": r.get("quota", ""), "경쟁률": r.get("comp", ""), "충원율": "",

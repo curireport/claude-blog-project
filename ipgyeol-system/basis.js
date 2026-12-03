@@ -42,7 +42,8 @@ for (const r of rows) {
   const s = r.track === "수시";
   r.b50 = (s ? r.g50 : r.p50) == null ? "" : basisOf(r.note, "50") || "50%컷";
   r.b70 = (s ? r.g70 : r.p70) == null ? "" : basisOf(r.note, "70") || "70%컷";
-  r.qual = qualOf(r.name);
+  // 1.0.15 normalize와 같게: 전형명으로 못 찾으면 학과명의 '(지역인재)'로 판별
+  r.qual = qualOf(r.name) || (/\(지역인재\)/.test(r.dept || "") ? "지역인재" : "");
 }
 flagRows(rows);
 process.stdout.write(JSON.stringify(rows.map(r => [r.b50, r.b70, r.flag || ""])));
