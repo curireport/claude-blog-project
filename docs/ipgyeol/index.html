@@ -402,6 +402,7 @@ function y3Short(r){if(!r.y3)return "";const v=["2024","2025"].map(y=>r.y3[y]&&r
 // == HWANSAN END ==
 
 function judgeX(r){const j=judge(r);if(r.track!=="정시")return j;const h=r.hw!=null?hwJudge(r):null;if(r.hw!=null)j.hw=h;
+  if(r._hwForce&&h&&h.cls)return Object.assign({},j,{cls:h.cls,label:h.label,sub:"환산 "+(h.gap>=0?"+":"")+h.gap.toFixed(1),ref:false,byHw:true,why:j.why+" · 이 대학은 잘 본 영역만 반영해서 과목 평균 백분위로 보면 50%컷·70%컷 순서가 뒤집혀 보여요. 그래서 대학별 환산 비교로 판정했어요."});
   if(fJudge==="hw"&&h&&h.cls)return Object.assign({},j,{cls:h.cls,label:h.label,sub:"환산 "+(h.gap>=0?"+":"")+h.gap.toFixed(1),ref:false,byHw:true,why:j.why+" · 판정은 대학별 환산 비교 기준이에요."});
   if(fJudge==="hw"&&j.cls!=="none")return Object.assign({},j,{fb:true,why:j.why+" · 이 학과는 대학별 환산 비교를 할 수 없어 백분위 평균으로 판정했어요."});return j}
 function judge(r){
@@ -570,6 +571,9 @@ function lineOf(r){const s=r.track==="수시",v5=s?r.g50:r.p50,v7=s?r.g70:r.p70;
   return {s,v5,v7,mid:v5!=null&&(r.b50==="50%컷"||r.b50==="평균")?v5:null,off:v7!=null&&r.b70==="70%컷"?v7:null,low:v7!=null&&LOWB.has(r.b70)?v7:null}}
 function bLab(b,d){return !b?d:(b==="불명"||b==="기타"||b==="최고")?d+"(종류 불분명)":b}
 function kgOf(k){for(const t of ["교과","종합","논술","실기","수능"])if((k||"").includes(t))return t;return "기타"}
+function hwInvOk(r){if(r.track!=="정시"||r.hw==null||!r.pf)return false;const f=HW[r.hw];if(!f||!(f.best||f.seq))return false;
+  const a=r.pf["50"],b=r.pf["70"],ok=v=>v&&v.slice(0,4).filter(x=>x!=null).length>=2;if(!ok(a)||!ok(b))return false;
+  const s5=hwScore(f,a),s7=hwScore(f,b);return s5!=null&&s7!=null&&s5>=s7}
 function flagRows(rs){
   const G=new Map(),key=r=>[r.univ,r.track,kgOf(r.kind),r.qual,(r.field==="예체능"||/실기|실적|예체능/.test((r.kind||"")+(r.name||"")))?1:0].join("|");
   for(const r of rs){r.flag="";r._main=null;const L=lineOf(r),vals=[L.mid,L.off,L.low].filter(v=>v!=null);
@@ -577,7 +581,7 @@ function flagRows(rs){
       if(vals.some(v=>v>9)){r.flag="내신 등급이 9를 넘어 원문 값이 잘못됐을 수 있어요.";continue}}
     else if(vals.some(v=>v<=0||v>100)){r.flag="백분위가 0~100을 벗어나 원문 값이 잘못됐을 수 있어요.";continue}
     if(L.mid!=null&&L.off!=null&&r.b50==="50%컷"){const d=L.s?L.mid-L.off:L.off-L.mid;
-      if(d>=(L.s?1.5:15)&&!/실기|실적/.test((r.kind||"")+(r.name||""))){r.flag=`50%컷(${fmt(L.mid,L.s?2:1)})이 70%컷(${fmt(L.off,L.s?2:1)})보다 성적이 크게 낮게 적혀 있어 원문 값이 잘못됐거나 열이 바뀌었을 수 있어요.`;continue}}
+      if(d>=(L.s?1.5:15)&&!/실기|실적/.test((r.kind||"")+(r.name||""))){if(hwInvOk(r))r._hwForce=1;else{r.flag=`50%컷(${fmt(L.mid,L.s?2:1)})이 70%컷(${fmt(L.off,L.s?2:1)})보다 성적이 크게 낮게 적혀 있어 원문 값이 잘못됐거나 열이 바뀌었을 수 있어요.`;continue}}}
     r._main=L.off??L.low??L.mid;
     if(r._main!=null&&!MEDRE.test(r.dept)){const k=key(r);if(!G.has(k))G.set(k,[]);G.get(k).push(r._main)}}
   const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2};
