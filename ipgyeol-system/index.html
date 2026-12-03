@@ -17,6 +17,7 @@
 --z0:light-dark(#1d5bd8,#6a9bff);--z1:light-dark(#0f8a5f,#3cc993);--z2:light-dark(#d97000,#ffa53a);--z3:light-dark(#e4002b,#ff5a73)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
@@ -59,6 +60,19 @@ button.on:hover{background:var(--ink)}
 .flag{display:inline-block;font-size:12px;font-weight:700;color:var(--z3);border:1px solid var(--z3);border-radius:3px;padding:0 4px;margin-left:4px}
 .more{font-size:13px;color:var(--mute)}
 .empty{font-size:13px;color:var(--mute);padding:6px 0}
+.wt{border-style:dashed}
+.wg{border-top:3px solid var(--ink);padding-top:10px;margin-bottom:22px}
+.wg h3{margin:0 0 8px;font-size:22px}
+.wi{border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;background:var(--panel)}
+.wh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.wh b{font-size:17px}
+.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tb{background:var(--bg);border-top:4px solid var(--c);border-radius:0 0 4px 4px;padding:8px 10px}
+.tb span{display:block;font-weight:700;color:var(--c);font-size:14px}
+.tb b{display:block;font-size:clamp(22px,3vw,28px);line-height:1.15;font-variant-numeric:tabular-nums}
+.tb small{font-size:13px;color:var(--mute)}
+.now{margin:10px 0 4px}
+.wi .rules{font-size:14px;color:var(--ink)}
 button.sm{min-height:36px;padding:4px 10px;font-size:14px}
 .plan{margin:8px 0 18px}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
@@ -165,7 +179,13 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
 
   <main class="main">
     <div class="tabs" id="tabs" role="tablist"></div>
-    <div class="bar">
+    <section id="wishBox" hidden>
+      <div class="bar"><label for="wq" style="margin:0;font-weight:700">희망 대학·학과</label><input id="wq" placeholder="예: 건국대 체육" style="max-width:300px"><label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="wqual" style="width:20px;min-height:20px"> 특별 자격 전형도 보기</label><button type="button" id="wCopy">상담 문구 복사</button></div>
+      <p class="hint" style="margin-top:-4px">수시·정시 모든 전형에서 찾아, 안정·적정·소신이 되려면 필요한 성적과 지금 성적의 판정을 보여 줘요. 소재지·계열 조건은 적용하지 않아요. 농어촌·기회균형 같은 특별 자격 전형은 체크하면 보여요.</p>
+      <p class="msg" id="wMsg" role="status"></p>
+      <div id="wishOut"></div>
+    </section>
+    <div class="bar" id="fbar">
       <label for="f_loc" style="margin:0">대학 소재지</label><select id="f_loc"></select>
       <label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="f_qual" style="width:20px;min-height:20px"> 특별 자격 전형도 보기</label>
       <label for="q" style="margin:0">검색</label><input id="q" placeholder="대학·모집단위·전형명" style="max-width:220px">
@@ -209,7 +229,7 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
 </div>
 </div>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0" id="tblSec">
 <div class="wrap">
   <h2 id="tblTitle">상세 표</h2>
   <p class="hint" id="more"></p>
@@ -407,7 +427,9 @@ function render(){
   const s=student();save(s);
   const tg=[gradeOf(s.t1),gradeOf(s.t2)];
   $('gradeHint').textContent=s.kor!=null?`최저 계산용 등급 → 국 ${gradeOf(s.kor)} · 수 ${gradeOf(s.math)??'–'} · 영 ${s.eng??'–'} · 탐 ${tg.filter(x=>x).join('/')||'–'}`:'';
-  $('tabs').innerHTML=TABS.map(([k,l])=>{const n=rows.filter(r=>kind(r)==k).length;return`<button type="button" role="tab" aria-selected="${k==tab}" class="${k==tab?'on':''}" data-t="${k}">${l}<b>${n}</b></button>`}).join('');
+  $('tabs').innerHTML=TABS.map(([k,l])=>{const n=rows.filter(r=>kind(r)==k).length;return`<button type="button" role="tab" aria-selected="${k==tab}" class="${k==tab?'on':''}" data-t="${k}">${l}<b>${n}</b></button>`}).join('')+`<button type="button" role="tab" aria-selected="${tab=='희망'}" class="${tab=='희망'?'on':''} wt" data-t="희망">희망 학과 분석</button>`;
+  const W=tab=='희망';['wishBox'].forEach(id=>$(id).hidden=!W);['fbar','score','board','tblSec'].forEach(id=>$(id).hidden=W);
+  if(W){$('susiBox').hidden=true;$('gunBox').hidden=true;renderWish(s);return}
   document.querySelectorAll('.jo').forEach(e=>e.style.display=tab=='정시'?'':'none');
   const {list,ex}=visible(s);
   if(tab=='정시'){const nh=list.filter(o=>o.byHw).length,nb=list.filter(o=>!o.byHw&&o.z!=null).length;
@@ -556,7 +578,7 @@ function fillTpl(Z,counts,mode,noMin){const srt=byTgt(student());
 }
 function sCard(o){return`${pill(o.z)} <span class="tag">${esc(stype(o))}</span><b>${esc(o.r['대학'])} ${esc(o.r['모집단위'])}</b><small>${esc(o.r['전형명'])} · ${esc(o.baseL)} ${fmt(o.base,2)} · 내 ${fmt(o.mine,2)} (${sign(o.diff,2)})${o.r['수능최저']&&!/없/.test(o.r['수능최저'])?` · 최저 ${esc(o.r['수능최저'])}${o.min.ok===false?' ✕':o.min.ok?' ✓':''}`:''}</small>`}
 function renderSusi(s){
-  const box=$('susiBox');if(tab=='정시'){box.hidden=true;return}box.hidden=false;
+  const box=$('susiBox');if(tab=='정시'||tab=='희망'){box.hidden=true;return}box.hidden=false;
   const {Z,all}=susiData(s),byKey=new Map(all.map(o=>[pkey(o),o]));
   const mode=$('s_mode').value,noMin=$('s_nomin').checked;
   const picks=splan.map(k=>[k,byKey.get(k)]);
@@ -591,6 +613,78 @@ $('susiBox').addEventListener('click',e=>{const b=e.target.closest('button');if(
   saveS();renderSusi(student());
 });
 ['s_mode','s_nomin'].forEach(id=>$(id).addEventListener('change',()=>renderSusi(student())));
+// ── 희망 학과 분석: 대학·학과를 넣으면 전형마다 안정·적정·소신에 필요한 성적을 거꾸로 정리
+const KORD={교과:0,종합:1,지역인재:2,정시:3};
+const SUBJN={K:'국어',M:'수학',T:'탐구'};
+function unitOf(r){if(kind(r)!='정시')return r['전형구분']=='종합'?'전과목 내신 등급':'교과 반영 내신 등급';
+  if(r['반영과목'])return[...r['반영과목']].map(c=>SUBJN[c]).join('·')+' 백분위 평균 ('+['K','M','T'].filter(c=>!r['반영과목'].includes(c)).map(c=>SUBJN[c]).join('·')+' 미반영)';
+  const w=[['국',r['국비율']],['수',r['수비율']],['탐',r['탐비율']]].filter(x=>num(x[1]));return w.length?`국·수·탐 백분위 가중평균 (${w.map(x=>x[0]+' '+x[1]).join(' · ')}%)`:'국·수·탐(2과목 평균) 백분위 평균'}
+function years(r){return String(r['연도별']||'').split(';').filter(Boolean).map(t=>{const [y,p5,p7,c,q]=t.split(':');return{y,p5:num(p5),p7:num(p7),c:num(c),q:num(q)}})}
+// judge()와 같은 규칙을 거꾸로 풀어 기준값을 냄
+function need(r,s){
+  const L=lines(r),S=L.s,jong=r['전형구분']=='종합',gap=S?(jong?s.wj:s.wg):s.wn,gi=S?.3:2,d=S?2:1;
+  const hiV=L.off??L.low,inv=L.mid!=null&&hiV!=null&&(S?L.mid>hiV+1e-9:L.mid<hiV-1e-9),M=inv?null:L.mid;
+  const better=(v,x)=>S?v-x:v+x,cmp=S?'이내':'이상';
+  const t={safe:null,fit:null,reach:null,notes:[],ref:false,inv,d,cmp};
+  if(r['확인필요']){t.notes.push(r['확인필요']);return t}
+  if(L.off!=null){t.safe=M!=null?(S?Math.min(M,L.off):Math.max(M,L.off)):inv?better(L.off,gi):null;t.fit=L.off;t.reach=S?L.off+gap:L.off-gap;
+    if(t.safe==null)t.notes.push('50%컷이 없어 안정 기준은 알 수 없어요.')}
+  else if(L.low!=null){t.ref=true;t.fit=M!=null?M:inv?better(L.low,gi):null;t.reach=L.low;t.notes.push(`70%컷이 없고 ${L.b70} 값만 있어 참고용이에요. 안정 기준은 내지 않아요.`)}
+  else if(L.mid!=null){t.ref=true;t.fit=L.mid;t.reach=S?L.mid+gap:L.mid-gap;t.notes.push(`70%컷이 없어 ${L.b50=='평균'?'평균':'50%컷'} 기준 참고용이에요. 안정 기준은 내지 않아요.`)}
+  if(L.b50=='평균'&&L.v5!=null)t.notes.push('50% 칸 값은 평균이에요.');
+  if(inv)t.notes.push(`원문에 50%컷이 70%컷보다 성적이 낮게 적혀 있어 50%컷은 쓰지 않고 ${S?'0.3등급':'2점'} 여유를 두었어요.`);
+  if(!S){const ys=years(r).filter(v=>v.p5!=null||v.p7!=null);
+    if(ys.length>1){const hi=Math.max(...ys.map(v=>Math.max(v.p5??-1,v.p7??-1)));if(t.safe!=null&&hi>t.safe+.3)t.cons=hi}}
+  if(jong)t.notes.push('종합전형은 서류 평가가 결과를 좌우해서 등급 기준은 참고용이에요.');
+  return t;
+}
+const pfTxt=t=>{const p=pfOf(t);if(!p||p.slice(0,4).filter(x=>x!=null).length<2)return'';return`국 ${p[0]??'–'} · 수 ${p[1]??'–'} · 탐 ${[p[2],p[3]].filter(x=>x!=null).join('/')||'–'}${p[4]!=null?` · 영 ${p[4]}등급`:''}`};
+function wishRows(){const q=$('wq').value.trim();if(q.length<2)return null;const ts=q.split(/\s+/);
+  const sq=$('wqual').checked;
+  return rows.filter(r=>{if(r['자격']&&!sq)return false;const h=r['대학']+' '+r['모집단위']+' '+r['전형명'];return ts.every(t=>h.includes(t))})
+    .sort((a,b)=>a['대학'].localeCompare(b['대학'],'ko')||a['모집단위'].localeCompare(b['모집단위'],'ko')||KORD[kind(a)]-KORD[kind(b)])}
+function wishItem(r,s){
+  const o=judge(r,s),t=need(r,s),S=kind(r)!='정시',k=kind(r),d=t.d;
+  const elig=!r['지역인재']||String(r['지역인재']).split(/[·,\/ ]+/).includes(s.region);
+  const v=x=>x==null?null:fmt(x,d);
+  const ys=S?[]:years(r);
+  return{r,o,t,k,elig,S,ys,head:`${k=='정시'?`정시 ${r['군']?r['군']+'군 ':''}`:k=='지역인재'?`지역인재(${r['전형구분']}) `:`수시 ${k} `}${r['전형명']}`,
+    th:[['안정',v(t.safe)],['적정',v(t.fit)],['소신',v(t.reach)]]};
+}
+function renderWish(s){
+  const res=wishRows();
+  if(!res){$('wishOut').innerHTML='<p class="empty">대학과 학과를 띄어 써서 넣어 보세요. 예: 건국대 체육, 부산대 간호, 경희대 한의</p>';return}
+  if(!res.length){$('wishOut').innerHTML='<p class="empty">입결자료집에 맞는 모집단위가 없어요. 논술·실기 전형과 컷이 없는 모집단위는 이 데이터에 들어 있지 않아요.</p>';return}
+  const items=res.slice(0,40).map(r=>wishItem(r,s));
+  const G=new Map();for(const it of items){const key=it.r['대학']+' '+it.r['모집단위'];(G.get(key)||G.set(key,[]).get(key)).push(it)}
+  $('wishOut').innerHTML=(res.length>40?`<p class="hint">${res.length}개 중 40개만 보여요. 검색어를 좁혀 주세요.</p>`:'')+[...G].map(([g,its])=>`<article class="wg"><h3>${esc(g)}</h3>${its.map(it=>{const {r,o,t}=it;
+    const now=!it.elig?`<span class="hint">고교 소재지(${esc(s.region)})는 대상 지역(${esc(r['지역인재'])})이 아니에요</span>`:o.z!=null?`${pill(o.z)} ${line2(o)}`:`<span class="hint">${esc(o.na||'성적을 넣으면 판정해요')}</span>`;
+    return`<div class="wi"><div class="wh"><b>${esc(it.head)}</b><span class="hint">${r['모집인원']?esc(r['모집인원'])+'명':''}${r['경쟁률']?' · 경쟁률 '+esc(r['경쟁률']):''}${r['계열']?' · '+esc(r['계열']):''}${r['자격']?' · 자격: '+esc(r['자격']):''}${r['지역인재']?' · 대상 '+esc(r['지역인재']):''}</span></div>
+      <p class="hint" style="margin:2px 0 8px">기준: ${esc(unitOf(r))}</p>
+      <div class="th">${it.th.map(([z,val],i)=>`<div class="tb" style="--c:var(--z${i})"><span>${z}</span><b>${val==null?'–':val}</b><small>${val==null?'기준 없음':(it.S?'등급 '+t.cmp:t.cmp)}</small></div>`).join('')}</div>
+      ${t.cons!=null?`<p class="msg">3개년 중 가장 높았던 컷은 <b>${fmt(t.cons,1)}</b>이에요. 해마다 오르내리니 보수적으로 잡으면 이 점수 이상이 안정이에요.</p>`:''}
+      <p class="now">지금 성적: ${now}</p>
+      <ul class="rules">${[
+        r['수능최저']?`수능최저: ${esc(r['수능최저'])}${o.min.txt?` → ${esc(o.min.txt)}${o.min.ok===false?' (미충족)':o.min.ok?' (충족)':''}`:''}`:'',
+        pfTxt(r.pf50)?`50%컷 학생: ${pfTxt(r.pf50)}`:'',pfTxt(r.pf70)?`70%컷 학생: ${pfTxt(r.pf70)}`:'',
+        it.ys.length>1?`연도별: ${it.ys.map(y=>`${y.y} ${y.p7!=null?'70%컷 '+fmt(y.p7,1):''}${y.p5!=null?' · 50%컷 '+fmt(y.p5,1):''}${y.c!=null?' · '+fmt(y.c,2)+':1':''}`).join(' → ')}`:'',
+        o.byHw?`대학 환산식 기준: 내 ${fmt(o.mine,1)}점, 70%컷 학생 ${fmt(o.base,1)}점 (총점 ${esc(o.hw.f.total)})${o.hw.low?' · 이 대학은 환산 계산 오차가 큰 편이에요':''}. 위 기준표는 백분위 평균 기준이고, 판정은 환산 점수로 했어요.`:'',
+        ...t.notes.map(esc)].filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}).join('')}</article>`).join('');
+  $('wishOut')._items=items;
+}
+function wishText(s){const items=$('wishOut')._items||[];if(!items.length)return'';
+  const L=[`[${s.name||'학생'} 희망 학과 분석] 고교 ${s.region} · 교과 ${fmt(s.gyo)} · 전과목 ${fmt(s.jong)} · 국 ${s.kor??'–'} 수 ${s.math??'–'} 영 ${s.eng??'–'}등급 탐 ${s.t1??'–'}/${s.t2??'–'}`];
+  let g='';for(const it of items){const {r,o,t}=it,key=r['대학']+' '+r['모집단위'];if(key!=g){L.push('',`■ ${key}`);g=key}
+    L.push(`- ${it.head}${r['모집인원']?' · '+r['모집인원']+'명':''}${r['경쟁률']?' · 경쟁률 '+r['경쟁률']:''}`,`  기준(${unitOf(r)}): `+it.th.map(([z,v])=>`${z} ${v??'–'}`).join(' / ')+(it.S?' (등급 이내)':' (이상)')+(t.cons!=null?` · 3개년 보수적 안정선 ${fmt(t.cons,1)}`:''));
+    if(pfTxt(r.pf50))L.push(`  50%컷 학생: ${pfTxt(r.pf50)}`);if(pfTxt(r.pf70))L.push(`  70%컷 학생: ${pfTxt(r.pf70)}`);
+    if(it.ys.length>1)L.push('  연도별 70%컷: '+it.ys.map(y=>`${y.y} ${y.p7!=null?fmt(y.p7,1):'–'}`).join(' → '));
+    if(r['수능최저'])L.push(`  수능최저: ${r['수능최저']}`);
+    L.push(`  지금 판정: ${!it.elig?'지역인재 대상 아님':o.z!=null?ZN[o.z]+(o.byHw?` (환산 백분위 ${sign(o.diff,1)})`:` (${o.baseL} 대비 ${sign(o.diff,it.S?2:1)})`):(o.na||'성적 입력 필요')}`);
+    t.notes.forEach(n=>L.push('  ※ '+n))}
+  L.push('','※ 2026학년도 입결(미래온 입결자료집) 기준. 모집요강 변경·실기·수능최저는 2027 요강으로 확인 필요');return L.join('\n')}
+$('wq').addEventListener('input',()=>{store.set('ipg_wq',$('wq').value);clearTimeout(qt);qt=setTimeout(render,150)});
+$('wCopy').addEventListener('click',()=>{const t=wishText(student());if(t)copy(t,$('wMsg'),'상담 문구를 복사했어요.');else $('wMsg').textContent='먼저 대학·학과를 검색해 주세요.'});
+$('wq').value=store.get('ipg_wq')||'';$('wqual').addEventListener('change',render);
 $('reset').addEventListener('click',()=>{load(DEF);render()});
 $('copyTpl').addEventListener('click',e=>copy(COLS.join(',')+'\n'+sampleText.split('\n').slice(1,3).join('\n'),$('dataMsg'),'양식과 예시 2줄을 복사했어요. 엑셀에 붙여넣어 쓰세요.'));
 $('apply').addEventListener('click',()=>{const t=$('paste').value;if(t.trim())applyText(t);else $('dataMsg').textContent='붙여넣은 표가 없어요.'});

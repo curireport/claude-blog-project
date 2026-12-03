@@ -70,7 +70,7 @@ def target_of(region):
 
 COLS = ["대학", "소재지", "전형구분", "전형명", "모집단위", "계열", "모집인원", "경쟁률", "충원율", "컷50", "컷70",
         "수능최저", "지역인재", "군", "국비율", "수비율", "탐비율", "영어감점", "자격",
-        "기준50", "기준70", "확인필요", "환산식", "pf50", "pf70", "반영과목"]
+        "기준50", "기준70", "확인필요", "환산식", "pf50", "pf70", "반영과목", "연도별"]
 
 out, skipped = [], {"전형 제외": 0, "컷 없음": 0}
 pf = lambda p: "/".join("" if x is None else str(x) for x in (p or [])[:5])
@@ -106,6 +106,8 @@ for r, (b50, b70, flag) in zip(data, basis):
         "기준50": b50, "기준70": b70, "확인필요": flag,
         "환산식": r.get("hw", "") if gubun == "정시" else "",
         "pf50": pf((r.get("pf") or {}).get("50")), "pf70": pf((r.get("pf") or {}).get("70")), "반영과목": r.get("subj", ""),
+        # 정시 3개년(어디가): "연도:50%컷:70%컷:경쟁률:인원;…" (빈 값은 비움)
+        "연도별": ";".join(":".join([y] + ["" if v.get(k) is None else str(v.get(k)) for k in ("p50", "p70", "c", "q")]) for y, v in sorted((r.get("y3") or {}).items())),
     })
 
 with OUT.open("w", encoding="utf-8", newline="") as f:
