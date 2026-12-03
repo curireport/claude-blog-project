@@ -55,6 +55,7 @@ button.on:hover{background:var(--ink)}
 .uc b{display:block;font-size:15px;line-height:1.3}
 .uc small{display:block;font-size:13px;color:var(--mute);line-height:1.4}
 .uc em{font-style:normal;color:var(--c);font-weight:700;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:4px}
 .flag{display:inline-block;font-size:12px;font-weight:700;color:var(--z3);border:1px solid var(--z3);border-radius:3px;padding:0 4px;margin-left:4px}
 .more{font-size:13px;color:var(--mute)}
 .empty{font-size:13px;color:var(--mute);padding:6px 0}
@@ -157,11 +158,13 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
       <li><b>수시 (교과·종합·지역인재)</b>: 내 등급이 50% 컷 이내면 안정, 70% 컷 이내면 적정, 70% 컷 + 소신폭 이내면 소신, 그 밖은 위험이에요.</li>
       <li><b>종합</b>은 서류 평가가 결과를 좌우하므로 등급 비교는 참고용이에요. 그래서 소신폭을 넓게 잡아요.</li>
       <li><b>지역인재</b>는 고교 소재지가 대상 지역에 들어갈 때만 보여요. 기본 데이터의 대상 지역은 대학 소재지가 속한 권역(충청·호남·대구경북·부울경·강원·제주)으로 채웠어요. 같은 시·도만 인정하는 대학도 있으니 요강을 꼭 확인하세요.</li>
-      <li><b>안정</b>은 50% 컷 이내이면서 70% 컷보다 수시 0.1등급, 정시 0.5점 이상 앞설 때예요. 자료마다 컷 정의가 달라 50% 컷이 70% 컷보다 낮게 적힌 경우도 있어서 둘 다 넘어야 안정으로 봐요.</li>
+      <li><b>컷 종류</b>: 원문마다 50% 칸에 평균을, 70% 칸에 최저나 80%컷을 넣은 경우가 있어요. 입결자료집 웹이 비고를 읽어 판별한 종류를 그대로 써요(표의 회색 글씨). 70%컷이 없으면 참고용 판정이라 안정은 내지 않아요.</li>
+      <li><b>안정</b>은 50%컷(또는 평균)과 70%컷을 모두 넘을 때예요.</li>
+      <li><b>확인 필요</b>: 같은 대학 비슷한 전형보다 값이 크게 벗어난 모집단위는 입결자료집 웹처럼 판정에서 빼요.</li>
       <li><b>특별 자격 전형</b>(농어촌·기회균형·특성화고·특기자 등)은 기본으로 숨기고, '특별 자격 전형도 보기'를 켜면 보여요.</li>
-      <li><b>50% 컷만 있는 모집단위</b>는 50% 컷을 기준선으로 써요. 수시는 0.3등급, 정시는 2점 이상 앞서야 안정으로 봐요.</li>
       <li><b>수능최저</b>는 '3합7', '3개 합 7', '3개 영역 각 3등급' 같은 표기를 읽어요. 국·수·영·탐구 상위 1과목 등급으로 계산하고, 미충족이면 위험으로 내려요. 백분위로 넣은 과목은 등급으로 바꿔 계산해요 (96·89·77·60·40·23·11·4 기준 근사치).</li>
-      <li><b>정시 모의채점</b>: 국·수·탐구(2과목 평균) 백분위 평균을 컷과 비교해요. 대학이 반영비율을 적용한 컷을 발표했으면 그 비율로 가중평균하고, 영어 감점표가 있으면 빼요. 결과를 같은 기준의 50%·70% 컷과 비교해요. 대학 실제 환산식(표준점수·변환표준점수·가산점)과는 차이가 있어요.</li>
+      <li><b>정시 모의채점</b>은 입결자료집 웹과 같은 방식이에요. 대학별 환산식(2027 반영방법: 반영비율, 백분위·표준점수 반영, 탐구 과목 수, 영어 등급 점수)으로 내 점수와 2026 70%컷 학생의 점수를 계산해요. 70%컷 학생의 과목별 백분위가 있으면 그 값을 넣고, 없으면 국·수·탐구를 모두 70%컷 백분위로 놓아요. 차이를 백분위로 바꿔서 0 이상이면 적정이고, 50%컷 학생보다도 높으면 안정이에요. 부족한 정도가 정시 소신폭 이내면 소신이에요. 표준점수는 백분위로 근사한 값이라 실제 점수와 조금 다를 수 있어요.</li>
+      <li>환산식이 없거나 일부 과목만 반영하는 학과는 국·수·탐구 백분위 평균으로 비교해요(방식 열). <b>오차 큼</b> 표시는 발표된 2026 환산점수와 맞춰 봤을 때 이 계산이 잘 맞지 않았던 대학이에요.</li>
     </ul>
   </details>
   <details id="dataBox">
@@ -175,7 +178,7 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
     <p class="msg" id="dataMsg" role="status"></p>
     <ul class="rules">
       <li><b>전형구분</b>: 교과 / 종합 / 정시. 지역인재 전형은 '지역인재' 열에 대상 지역을 '부산·울산·경남'처럼 적어요.</li>
-      <li><b>컷50·컷70</b>: 수시는 내신 등급, 정시는 국수탐 백분위 (가중)평균이에요.</li>
+      <li><b>컷50·컷70</b>: 수시는 내신 등급, 정시는 국수탐 백분위 (가중)평균이에요. 직접 넣은 표는 환산식 없이 백분위 평균으로 비교해요.</li>
       <li><b>정시 전용</b>: 군(가/나/다), 국·수·탐 반영비율, 영어감점(1~9등급 감점을 '/'로 구분, 예: 0/1/3/5/8/11/14/17/20).</li>
     </ul>
   </details>
@@ -184,7 +187,7 @@ ul.rules{padding-left:18px;margin:6px 0;font-size:15px}
 
 <script>
 {
-const COLS=['대학','소재지','전형구분','전형명','모집단위','계열','모집인원','경쟁률','충원율','컷50','컷70','수능최저','지역인재','군','국비율','수비율','탐비율','영어감점','자격'];
+const COLS=['대학','소재지','전형구분','전형명','모집단위','계열','모집인원','경쟁률','충원율','컷50','컷70','수능최저','지역인재','군','국비율','수비율','탐비율','영어감점','자격','기준50','기준70','확인필요','환산식','pf50','pf70','반영과목'];
 const REGIONS=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
 const ZN=['안정','적정','소신','위험'];
 const TABS=[['교과','수시 교과'],['종합','수시 종합'],['지역인재','지역인재'],['정시','정시 모의채점']];
@@ -207,8 +210,11 @@ function parse(text){
   if(miss.length)throw new Error('필수 열이 없어요: '+miss.join(', '));
   return out.filter(a=>a.some(x=>x.trim())).map(a=>{const o={};h.forEach((k,i)=>o[k]=(a[i]??'').trim());return o});
 }
-const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?n:null};
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.\-]/g,''));return isFinite(n)?n:null};
 const gradeOf=p=>p==null?null:p>=96?1:p>=89?2:p>=77?3:p>=60?4:p>=40?5:p>=23?6:p>=11?7:p>=4?8:9;
+const LOWB=new Set(['75%컷','80%컷','85%컷','90%컷','최저']);
+const ENG={1:100,2:96,3:90,4:82,5:72,6:60,7:46,8:30,9:15};
+let HW=[],HWLOW=new Set();
 
 function student(){const g=id=>$(id).value;return{name:g('s_name').trim(),region:g('s_region'),track:g('s_track'),gyo:num(g('s_gyo')),jong:num(g('s_jong')),kor:num(g('s_kor')),math:num(g('s_math')),eng:num(g('s_eng')),t1:num(g('s_t1')),t2:num(g('s_t2')),wg:num(g('w_gyo'))??.3,wj:num(g('w_jong'))??.7,wn:num(g('w_jung'))??2}}
 
@@ -224,36 +230,86 @@ function minCheck(rule,s){
   if(m){const n=+m[1],ok=so.slice(0,n).every(x=>x<=+m[2]);return{ok,txt:`상위 ${n}개 ${so.slice(0,n).join('·')}등급`}}
   return{ok:null,txt:'직접 확인'};
 }
-function jungScore(r,s){
-  if([s.kor,s.math,s.t1].some(x=>x==null))return null;
-  const t=s.t2==null?s.t1:(s.t1+s.t2)/2;
-  let a=num(r['국비율']),b=num(r['수비율']),c=num(r['탐비율']);
-  if(!(a||b||c)){a=b=c=1}
-  a=a||0;b=b||0;c=c||0;
-  let v=(s.kor*a+s.math*b+t*c)/(a+b+c);
-  const ded=String(r['영어감점']||'').split('/').map(num);
-  if(s.eng&&ded.length>=s.eng&&ded[s.eng-1]!=null)v-=ded[s.eng-1];
-  return Math.round(v*100)/100;
+
+// ── 입결자료집 웹의 대학별 환산 계산 (docs/ipgyeol/index.html의 nInv·hwScore·hwJudge를 그대로 옮김)
+function nInv(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416],pl=.02425;let q,r;
+ if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+ if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+ q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+const zq=p=>nInv(Math.min(Math.max(p/100,.0005),.9995));
+const nS=p=>Math.min(1,(100+20*zq(p))/150), nTt=p=>Math.min(1,(50+10*zq(p))/76);
+function hwScore(f,pf){
+  const [K,M,T1,T2,E]=pf,P=f.idx==='P',nk=P?(p=>p/100):nS,nt=P?(p=>p/100):nTt;
+  const Ts=[T1,T2].filter(t=>t!=null);let T=null;
+  if(Ts.length)T=f.tn===1?Math.max(...Ts.map(nt)):Ts.map(nt).reduce((a,b)=>a+b,0)/Ts.length;
+  const e=f.eng,g=E!=null?Math.min(9,Math.max(1,Math.round(E))):null;
+  const n=[K!=null?nk(K):null,M!=null?nk(M):null,e&&e.m==='ratio'&&g?e.p[g-1]/Math.max(...e.p):null,T];
+  const one=w=>{let t=0;for(const i of [0,1,3])if(w[i]){if(n[i]==null)return null;t+=w[i]*n[i]}
+    if(f.seq){const used=new Set();for(const st of f.seq){let bi=-1,bv=-1;for(const i of st.sub){if(used.has(i))continue;if(n[i]==null){if(i===2)return null;continue}if(n[i]>bv){bv=n[i];bi=i}}if(bi<0)return null;used.add(bi);t+=st.w*bv}}
+    if(f.best){if(f.best.sub.includes(2)&&n[2]==null)return null;const v=f.best.sub.map(i=>n[i]).filter(x=>x!=null).sort((a,b)=>b-a);if(v.length<f.best.ws.length)return null;f.best.ws.forEach((x,k)=>t+=x*v[k])}return t};
+  const vs=(f.alt||[f.w]).map(one);if(vs.some(v=>v==null))return null;
+  let sc=f.total*Math.max(...vs)/100;
+  if(e&&g){sc+=e.m==='ratio'?f.total*f.w[2]/100*e.p[g-1]/Math.max(...e.p):e.p[g-1]}
+  return sc;
 }
+const pfOf=t=>{if(!t)return null;const a=String(t).split('/').map(x=>x===''?null:num(x));return a.length?a:null};
+function hwJudge(r,s,L){
+  const f=HW[num(r['환산식'])];if(!f)return null;
+  if(r['반영과목'])return{na:'일부 과목 미반영 학과라 환산 비교에서 뺐어요.'};
+  const me=[s.kor,s.math,s.t1,s.t2,s.eng];
+  const sm=hwScore(f,me);if(sm==null||me[4]==null&&f.eng)return{need:true};
+  const prof=k=>{const p=pfOf(r['pf'+k]);if(p&&p.slice(0,4).filter(x=>x!=null).length>=2)return[p[0],p[1],p[2],p[3],p[4]!=null?p[4]:me[4]];
+    const v=k==='70'?(L.b70==='70%컷'?L.v7:null):((L.b50==='50%컷'||L.b50==='평균')?L.v5:null);return v==null?null:[v,v,v,null,me[4],1]};
+  const c70=prof('70'),c50=prof('50');
+  if(!c70)return{na:'70%컷이 없어 환산 비교를 못 해요.'};
+  const s70=hwScore(f,c70);if(s70==null)return{na:'70%컷 학생의 과목별 성적이 부족해요.'};
+  const dn=c70.slice();for(const i of [0,1,2,3])if(dn[i]!=null)dn[i]=Math.max(0,dn[i]-1);
+  const sens=Math.max(1e-6,s70-hwScore(f,dn));
+  const gap=(sm-s70)/sens;
+  let s50=null,gap50=null;if(c50){s50=hwScore(f,c50);if(s50!=null&&s50<s70)s50=null;if(s50!=null)gap50=(sm-s50)/sens}
+  const cls=gap>=0?(gap50!=null&&gap50>=0?0:1):gap>=-s.wn?2:3;
+  return{cls,sm,s70,s50,gap,gap50,f,flat:c70.length>5,low:HWLOW.has(r['대학'])};
+}
+// 환산식이 없을 때: 입결자료집 웹의 csatScore (국·수·탐 백분위 평균, 발표 반영비율·반영과목이 있으면 그대로)
+function csatScore(r,s){
+  const tA=[s.t1,s.t2].filter(v=>v!=null),T=tA.length?tA.reduce((a,b)=>a+b,0)/tA.length:null;
+  if(r['반영과목']){const m={K:s.kor,M:s.math,T};const v=[...r['반영과목']].map(c=>m[c]);if(v.some(x=>x==null))return null;return v.reduce((a,b)=>a+b,0)/v.length}
+  const parts=[[s.kor,num(r['국비율'])],[s.math,num(r['수비율'])],[T,num(r['탐비율'])]];
+  const hasW=parts.some(p=>p[1]);let t=0,w=0;
+  for(const [v,wt] of parts){const ww=hasW?(wt||0):1;if(ww>0){if(v==null)return null;t+=v*ww;w+=ww}}
+  if(!w)return null;let v=t/w;
+  const ded=String(r['영어감점']||'').split('/').map(num);if(s.eng&&ded[s.eng-1]!=null)v-=ded[s.eng-1];
+  return v;
+}
+
 function kind(r){if(r._k)return r._k;return r._k=r['전형구분']=='정시'?'정시':r['지역인재']?'지역인재':r['전형구분']=='종합'?'종합':'교과'}
+// 컷 종류: 기본 데이터는 입결자료집 웹이 비고를 읽어 정한 값(기준50·기준70), 직접 넣은 표는 열 이름 그대로
+function lines(r){if(r._L)return r._L;
+  const v5=num(r['컷50']),v7=num(r['컷70']);
+  const b50=r['기준50']!==undefined?r['기준50']:(v5==null?'':'50%컷'),b70=r['기준70']!==undefined?r['기준70']:(v7==null?'':'70%컷');
+  return r._L={s:kind(r)!='정시',v5,v7,b50,b70,mid:v5!=null&&(b50=='50%컷'||b50=='평균')?v5:null,off:v7!=null&&b70=='70%컷'?v7:null,low:v7!=null&&LOWB.has(b70)?v7:null}}
 function judge(r,s){
-  const k=kind(r),c50=num(r['컷50']),c70=num(r['컷70']),only50=c70==null,ref=c70??c50;
-  const o={r,k,c50,c70,ref,only50,mine:null,diff:null,z:null,min:{ok:true,txt:''}};
-  if(ref==null)return o;
+  const k=kind(r),L=lines(r),jong=r['전형구분']=='종합';
+  const o={r,k,L,mine:null,base:null,baseL:'',diff:null,z:null,ref:false,na:'',hw:null,byHw:false,min:{ok:true,txt:''}};
+  if(r['확인필요']){o.na=r['확인필요'];return o}
+  if(L.off==null&&L.low==null&&L.mid==null){o.na=(L.v5!=null||L.v7!=null)?'원문 값이 평균인지 컷인지 분명하지 않아요.':'컷 자료가 없어요.';return o}
+  let me;
   if(k=='정시'){
-    o.mine=jungScore(r,s);if(o.mine==null)return o;
-    o.diff=Math.round((o.mine-ref)*100)/100;
-    const top=Math.max(c50??ref,ref);
-    o.z=(only50?o.diff>=2:o.mine>=top&&o.diff>=.5)?0:o.diff>=0?1:o.diff>=-s.wn?2:3;
-  }else{
-    const jong=r['전형구분']=='종합';
-    o.mine=jong?s.jong:s.gyo;if(o.mine==null)return o;
-    o.diff=Math.round((ref-o.mine)*100)/100;
-    const top=Math.min(c50??ref,ref);
-    o.z=(only50?o.diff>=.3:o.mine<=top&&o.diff>=.1)?0:o.diff>=0?1:o.diff>=-(jong?s.wj:s.wg)?2:3;
-    o.min=minCheck(r['수능최저'],s);
-    if(o.min.ok===false)o.z=3;
-  }
+    if(r['환산식']!==undefined&&r['환산식']!==''&&HW.length){const h=hwJudge(r,s,L);o.hw=h;
+      if(h&&h.cls!=null){Object.assign(o,{z:h.cls,mine:h.sm,base:h.s70,baseL:'70%컷 학생',diff:h.gap,byHw:true});return o}}
+    me=csatScore(r,s);
+  }else{me=jong?s.jong:s.gyo;o.min=minCheck(r['수능최저'],s)}
+  if(me==null)return o;
+  const S=L.s,ge=(a,b)=>S?a<=b+1e-9:a>=b-1e-9,gap=S?(jong?s.wj:s.wg):s.wn;
+  let cls,ref=false;
+  if(L.off!=null){const safe=L.mid!=null?(S?Math.min(L.mid,L.off):Math.max(L.mid,L.off)):null;
+    cls=safe!=null&&ge(me,safe)?0:ge(me,L.off)?1:ge(me,S?L.off+gap:L.off-gap)?2:3}
+  else{ref=true;
+    if(L.low!=null)cls=L.mid!=null&&ge(me,L.mid)?1:ge(me,L.low)?2:3;
+    else cls=ge(me,L.mid)?1:ge(me,S?L.mid+gap:L.mid-gap)?2:3}
+  const hi=L.off??L.low,base=hi??L.mid;
+  Object.assign(o,{z:cls,ref,mine:me,base,baseL:hi!=null?L.b70:(L.b50=='평균'?'평균':'50%컷'),diff:S?base-me:me-base});
+  if(o.min.ok===false)o.z=3;
   return o;
 }
 function visible(s){
@@ -269,7 +325,13 @@ function visible(s){
   return{list:list.map(r=>judge(r,s)),ex};
 }
 const fmt=(v,d=2)=>v==null?'–':(+v).toFixed(d);
-const sign=v=>v==null?'':(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(2);
+const sign=(v,d=2)=>v==null?'':(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(d);
+const dg=o=>o.k=='정시'?1:2;
+const close=(a,b)=>(a.diff==null?1e9:Math.abs(a.diff))-(b.diff==null?1e9:Math.abs(b.diff));
+function tags(o){let t='';if(o.min.ok===false)t+='<span class="flag">최저 ✕</span>';if(o.byHw)t+='<span class="tag">환산</span>';if(o.ref)t+='<span class="tag">참고</span>';if(o.hw&&o.hw.low)t+='<span class="tag">오차 큼</span>';return t}
+function line2(o){
+  if(o.byHw)return`환산 ${fmt(o.mine,1)} · 70%컷 학생 ${fmt(o.base,1)} <em>백분위 ${sign(o.diff,1)}</em>`;
+  return`${o.k=='정시'?'내 백분위':'내 등급'} ${fmt(o.mine,dg(o))} · ${esc(o.baseL)} ${fmt(o.base,dg(o))} <em>${sign(o.diff,dg(o))}</em>`}
 
 function render(){
   const s=student();save(s);
@@ -278,33 +340,41 @@ function render(){
   $('tabs').innerHTML=TABS.map(([k,l])=>{const n=rows.filter(r=>kind(r)==k).length;return`<button type="button" role="tab" aria-selected="${k==tab}" class="${k==tab?'on':''}" data-t="${k}">${l}<b>${n}</b></button>`}).join('');
   document.querySelectorAll('.jo').forEach(e=>e.style.display=tab=='정시'?'':'none');
   const {list,ex}=visible(s);
-  if(tab=='정시'){const v=list.find(o=>o.mine!=null);$('score').innerHTML=v?`국수탐 백분위 단순평균 <strong>${fmt(([s.kor,s.math,s.t2==null?s.t1:(s.t1+s.t2)/2].reduce((a,b)=>a+b,0))/3)}</strong> · 대학별 반영비율과 영어 감점을 적용한 점수는 카드와 표에 있어요.`:'국어·수학·탐구 백분위를 넣으면 대학별 환산 점수를 계산해요.'}
+  if(tab=='정시'){const nh=list.filter(o=>o.byHw).length,nb=list.filter(o=>!o.byHw&&o.z!=null).length;
+    $('score').innerHTML=s.kor!=null&&s.math!=null&&s.t1!=null?`대학별 환산식으로 비교 <strong>${nh.toLocaleString()}</strong>개 · 환산식이 없어 백분위 평균으로 비교 ${nb.toLocaleString()}개`+(s.eng==null?' · 영어 등급을 넣어야 환산 비교가 돼요':''):'국어·수학·탐구 백분위와 영어 등급을 넣으면 대학별 환산식으로 계산해요.'}
   else{const v=tab=='종합'?s.jong:s.gyo;$('score').innerHTML=v!=null?`비교 등급 <strong>${fmt(v)}</strong> · ${tab=='종합'?'전과목 등급 기준, 서류 평가는 별도예요.':'교과 반영 등급 기준'}`:'내신 등급을 넣으면 판정해요.'}
-  const rule=[tab=='정시'?'50% 컷 이상':'50% 컷 이내',tab=='정시'?'70% 컷 이상':'70% 컷 이내',tab=='정시'?`70% 컷 −${s.wn}점까지`:`70% 컷 +${tab=='종합'?s.wj:s.wg}등급까지`,'그 밖 · 최저 미충족'];
+  const J=tab=='정시';
+  const rule=[J?'50%컷 학생보다 높음':'50%컷·70%컷 모두 이내',J?'70%컷 학생 이상':'70%컷 이내',J?`70%컷보다 백분위 ${s.wn}까지 부족`:`70%컷 +${tab=='종합'?s.wj:s.wg}등급까지`,J?'그 밖':'그 밖 · 최저 미충족'];
   $('board').innerHTML=ZN.map((z,i)=>{
-    const g=list.filter(o=>o.z===i).sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff));
-    const cards=g.slice(0,10).map(o=>`<div class="uc"><b>${esc(o.r['대학'])} ${esc(o.r['모집단위'])}${o.min.ok===false?'<span class="flag">최저 ✕</span>':''}</b><small>${esc(o.r['전형명'])}${tab=='정시'&&o.r['군']?' · '+esc(o.r['군'])+'군':''} · ${o.only50?'50%컷':'70%컷'} ${fmt(o.ref)}</small><small>${tab=='정시'?'내 점수':'내 등급'} ${fmt(o.mine)} <em>${sign(o.diff)}</em></small></div>`).join('');
+    const g=list.filter(o=>o.z===i).sort(close);
+    const cards=g.slice(0,10).map(o=>`<div class="uc"><b>${esc(o.r['대학'])} ${esc(o.r['모집단위'])}${tags(o)}</b><small>${esc(o.r['전형명'])}${J&&o.r['군']?' · '+esc(o.r['군'])+'군':''}</small><small>${line2(o)}</small></div>`).join('');
     return`<div class="col" style="--c:var(--z${i})"><h3>${z}<span>${g.length}</span></h3><p class="rule">${rule[i]}</p>${cards||'<div class="empty">해당 없음</div>'}${g.length>10?`<div class="more">외 ${g.length-10}개는 아래 표에서</div>`:''}</div>`}).join('');
-  const none=list.filter(o=>o.z==null).length;
-  $('excl').textContent=[ex?`고교 소재지(${s.region})가 대상 지역이 아닌 지역인재 전형 ${ex}개는 뺐어요.`:'',none?`성적이 비어 판정하지 못한 ${none}개가 있어요.`:''].join(' ');
+  const na=list.filter(o=>o.na).length,none=list.filter(o=>o.z==null&&!o.na).length;
+  $('excl').textContent=[ex?`고교 소재지(${s.region})가 대상 지역이 아닌 지역인재 전형 ${ex}개는 뺐어요.`:'',na?`원문 값 확인이 필요하거나 컷 종류가 불분명한 ${na}개는 판정하지 않았어요(표 맨 아래).`:'',none?`성적이 비어 판정하지 못한 ${none}개가 있어요.`:''].join(' ');
   table(list,s);
 }
 function table(list,s){
   const J=tab=='정시';
   const has=k=>list.some(o=>o.r[k]);
-  const H=[['z','판정'],['대학','대학'],['소재지','소재지'],['전형명','전형명'],['모집단위','모집단위'],...(J?[['군','군']]:[]),['모집인원','인원',1],['경쟁률','경쟁률',1],...(has('충원율')?[['충원율','충원율(%)',1]]:[]),['c50','50%컷',1],['c70','70%컷',1],['mine',J?'내 점수':'내 등급',1],['diff','여유',1],...(J?[]:[['min','수능최저']]),...(tab=='지역인재'?[['지역인재','대상 지역']]:[]),...(has('자격')?[['자격','자격']]:[])];
+  const H=[['z','판정'],['대학','대학'],['소재지','소재지'],['전형명','전형명'],['모집단위','모집단위'],...(J?[['군','군']]:[]),['모집인원','인원',1],['경쟁률','경쟁률',1],...(has('충원율')?[['충원율','충원율(%)',1]]:[]),['v5','50% 칸',1],['v7','70% 칸',1],['mine','내 점수',1],['base','비교 기준',1],['diff',J?'여유(백분위)':'여유',1],...(J?[['how','방식']]:[['min','수능최저']]),...(tab=='지역인재'?[['지역인재','대상 지역']]:[]),...(has('자격')?[['자격','자격']]:[])];
   let L=list.slice();
-  const val=(o,k)=>k=='z'?(o.z??9):k=='min'?o.min.txt:['c50','c70','mine','diff'].includes(k)?o[k]:o.r[k];
+  const val=(o,k)=>k=='z'?(o.z??9):k=='min'?o.min.txt:k=='v5'?o.L.v5:k=='v7'?o.L.v7:['mine','base','diff'].includes(k)?o[k]:k=='how'?(o.byHw?0:1):o.r[k];
   if(sortK){L.sort((a,b)=>{let x=val(a,sortK),y=val(b,sortK);const nx=num(x),ny=num(y);if(nx!=null&&ny!=null){x=nx;y=ny}return(x>y?1:x<y?-1:0)*sortDir})}
-  else L.sort((a,b)=>(a.z??9)-(b.z??9)||Math.abs(a.diff)-Math.abs(b.diff));
+  else L.sort((a,b)=>(a.z??9)-(b.z??9)||close(a,b));
   const total=L.length;L=L.slice(0,LIMIT);
-  $('more').textContent=total>LIMIT?`${total}개 중 ${LIMIT}개만 보여요. 소재지·검색으로 좁히면 나머지도 볼 수 있어요.`:'';
-  $('tblTitle').textContent=`상세 표 · ${TABS.find(t=>t[0]==tab)[1]} ${total}개`;
+  $('more').textContent=total>LIMIT?`${total.toLocaleString()}개 중 ${LIMIT}개만 보여요. 소재지·검색으로 좁히면 나머지도 볼 수 있어요.`:'';
+  $('tblTitle').textContent=`상세 표 · ${TABS.find(t=>t[0]==tab)[1]} ${total.toLocaleString()}개`;
+  const cut=(v,b,def,d)=>v==null?'–':fmt(v,d)+(b&&b!=def?` <span class="hint">${esc(b)}</span>`:'');
   $('tbl').innerHTML=`<thead><tr>${H.map(([k,l,n])=>`<th class="${n?'n':''}" data-k="${k}" scope="col">${l}${sortK==k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${L.map(o=>`<tr>${H.map(([k,,n])=>{
-    if(k=='z')return`<td>${o.z==null?'–':`<span class="pill" style="--c:var(--z${o.z})">${ZN[o.z]}</span>`}</td>`;
+    const d=dg(o);
+    if(k=='z')return`<td>${o.z==null?(o.na?`<span class="hint" title="${esc(o.na)}">확인 필요</span>`:'–'):`<span class="pill" style="--c:var(--z${o.z})">${ZN[o.z]}</span>`}${o.ref?' <span class="hint">참고</span>':''}</td>`;
     if(k=='min')return`<td>${esc(o.r['수능최저']||'없음')}${o.min.txt?` <span class="hint">(${esc(o.min.txt)}${o.min.ok===false?' 미충족':o.min.ok?' 충족':''})</span>`:''}</td>`;
-    if(k=='c50'||k=='c70'||k=='mine')return`<td class="n">${fmt(o[k])}</td>`;
-    if(k=='diff')return`<td class="n">${esc(sign(o.diff))}</td>`;
+    if(k=='v5')return`<td class="n">${cut(o.L.v5,o.L.b50,'50%컷',d)}</td>`;
+    if(k=='v7')return`<td class="n">${cut(o.L.v7,o.L.b70,'70%컷',d)}</td>`;
+    if(k=='mine')return`<td class="n">${fmt(o.mine,o.byHw?1:d)}</td>`;
+    if(k=='base')return`<td class="n">${o.base==null?'–':fmt(o.base,o.byHw?1:d)+` <span class="hint">${esc(o.baseL)}</span>`}</td>`;
+    if(k=='diff')return`<td class="n">${esc(sign(o.diff,o.byHw||J?1:2))}</td>`;
+    if(k=='how')return`<td>${o.byHw?`환산 <span class="hint">${esc(o.hw.f.total)}점${o.hw.low?' · 오차 큼':''}</span>`:o.hw&&o.hw.na?`백분위 평균 <span class="hint">${esc(o.hw.na)}</span>`:o.z!=null?'백분위 평균':o.na?`<span class="hint">${esc(o.na)}</span>`:'–'}</td>`;
     return`<td class="${n?'n':''}">${esc(o.r[k]||'–')}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${H.length}" class="empty">조건에 맞는 모집단위가 없어요.</td></tr>`}</tbody>`;
 }
 function save(s){const o={};Object.keys(DEF).forEach(k=>o[k]=$(k).value);store.set('ipg_student',JSON.stringify(o))}
@@ -345,7 +415,9 @@ $('copyRes').addEventListener('click',()=>{
 });
 
 (async()=>{
+  const hwP=fetch('hw.json').then(r=>r.json()).then(j=>{HW=j.hw||[];HWLOW=new Set(j.low||[])}).catch(()=>{});
   try{const r=await fetch('data.csv');sampleText=await r.text()}catch(e){sampleText=''}
+  await hwP;
   const mine=store.get('ipg_data');
   try{if(mine){setData(mine,false)}else setData(sampleText,true)}
   catch(e){try{setData(sampleText,true)}catch(_){$('board').innerHTML='<div class="empty">입결 데이터를 읽지 못했어요.</div>'}}
