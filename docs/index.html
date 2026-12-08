@@ -190,7 +190,54 @@
   .amount.todo { font-size: 18px; color: #d23b3b; background: #fff1f1; border-radius: 8px; padding: 6px 10px; display: inline-block; }
   .price-card ul { list-style: none; }
   .price-card li { font-size: 14.5px; color: var(--sub); padding: 6px 0 6px 20px; position: relative; border-top: 1px dashed var(--line); }
+  .price-apply { display: inline-block; margin-top: 14px; font-weight: 700; font-size: 14.5px; color: var(--blue); }
+  .price-apply:hover { text-decoration: underline; }
   .price-card li::before { content: "•"; position: absolute; left: 6px; color: var(--blue); font-weight: 800; }
+
+
+  /* 상담 신청 */
+  button.btn { border: 0; cursor: pointer; font-family: inherit; }
+  .btn-apply { background: var(--blue); color: #fff; border: 0; cursor: pointer; font-family: inherit; }
+  .btn-apply:hover { background: var(--navy); transform: translateY(-2px); }
+  .btn-apply:disabled { opacity: .6; cursor: wait; transform: none; }
+  .btn-line { border: 1.5px solid var(--blue); color: var(--blue); background: #fff; }
+  .apply, .apply-done { max-width: 860px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 36px; box-shadow: 0 8px 30px rgba(9,148,220,.08); }
+  .apply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .f { display: flex; flex-direction: column; gap: 6px; }
+  .f.wide { grid-column: 1 / -1; }
+  .f > span { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .f i { color: #e04848; font-style: normal; }
+  .f input, .f select, .f textarea {
+    font-family: inherit; font-size: 15.5px; color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; width: 100%;
+  }
+  .f textarea { resize: vertical; line-height: 1.6; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(9,148,220,.15); }
+  .f .bad, .chk.bad { border-color: #e04848 !important; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .consent { margin-top: 22px; background: var(--bg); border-radius: 14px; padding: 14px 18px; }
+  .chk { display: flex; gap: 8px; align-items: center; font-size: 15px; cursor: pointer; border: 1.5px solid transparent; border-radius: 8px; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--blue); }
+  .consent details { background: none; border: 0; margin: 6px 0 0; }
+  .consent summary { padding: 4px 0; font-size: 13.5px; font-weight: 600; color: var(--sub); }
+  .consent summary::after { font-size: 16px; }
+  .consent ul { list-style: none; font-size: 13.5px; color: var(--sub); padding: 4px 0 2px; }
+  .consent li { padding: 2px 0; }
+  .apply-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+  .apply-note { font-size: 13.5px; color: var(--sub); }
+  .apply-msg { margin-top: 12px; font-size: 14.5px; font-weight: 700; color: #e04848; min-height: 1em; }
+  .apply-done { text-align: center; }
+  .apply-done .done-ico { font-size: 44px; }
+  .apply-done h3 { font-size: 22px; font-weight: 800; margin: 6px 0 8px; }
+  .apply-done p { color: var(--sub); margin-bottom: 20px; }
+  .apply-done .hero-btns { justify-content: center; }
+  .apply-done .apply-note { margin-top: 14px; }
+  #fSummary { width: 100%; margin-top: 14px; font-family: inherit; font-size: 14px; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; }
+  @media (max-width: 760px) {
+    .apply, .apply-done { padding: 24px 18px; }
+    .apply-grid { grid-template-columns: 1fr; }
+    .apply-actions .btn { width: 100%; justify-content: center; }
+  }
 
   /* FAQ */
   .faq { max-width: 780px; margin: 0 auto; }
@@ -265,10 +312,11 @@
       <a href="#lecture">강의·프로그램</a>
       <a href="#expert">소장 소개</a>
       <a href="#price">비용 안내</a>
+      <a href="#apply">상담 신청</a>
       <a href="#tools">무료 자료</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">상담 신청</a>
+    <a class="nav-cta" href="#apply">상담 신청</a>
     <button class="menu-btn" aria-label="메뉴 열기" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
   </div>
 </header>
@@ -281,6 +329,7 @@
     <p>청소년·대학생·학부모를 위한 심리 기반 진로·진학 컨설팅.<br>
       불안을 자극하기보다, 지금 내 자리에서 갈 수 있는 방향을 함께 찾습니다.</p>
     <div class="hero-btns">
+      <a class="btn btn-apply" href="#apply">📝 상담 신청하기</a>
       <a class="btn btn-kakao" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">💬 카카오톡으로 상담 문의</a>
       <a class="btn btn-ghost" href="check/">🌱 3분 자가진단 해보기</a>
     </div>
@@ -491,6 +540,7 @@
         <div class="time">⏱ 50분</div>
         <div class="amount">70,000<small>원</small></div>
         <ul><li>진로 탐색·적성 발견</li><li>고교학점제 과목 선택</li><li>학년별 진학 로드맵</li></ul>
+        <a class="price-apply" href="#apply" data-apply="진로·진학 컨설팅">이 상담 신청하기 →</a>
       </div>
       <div class="price-card">
         
@@ -498,6 +548,7 @@
         <div class="time">⏱ 50분</div>
         <div class="amount">70,000<small>원</small></div>
         <ul><li>취업 준비 방향 설정</li><li>자기소개서 코칭</li><li>면접 준비</li></ul>
+        <a class="price-apply" href="#apply" data-apply="취업·자소서·면접 코칭">이 상담 신청하기 →</a>
       </div>
       <div class="price-card">
         
@@ -505,6 +556,7 @@
         <div class="time">⏱ 50분</div>
         <div class="amount">70,000<small>원</small></div>
         <ul><li>대인관계·연애 고민</li><li>자존감·불안·번아웃</li><li>감정 정리와 대처</li></ul>
+        <a class="price-apply" href="#apply" data-apply="심리·관계 상담">이 상담 신청하기 →</a>
       </div>
       <div class="price-card">
         
@@ -512,6 +564,7 @@
         <div class="time">⏱ 50분</div>
         <div class="amount">70,000<small>원</small></div>
         <ul><li>자녀 기질·성향 이해</li><li>자녀와의 대화법</li><li>입시·진로 지원 방향</li></ul>
+        <a class="price-apply" href="#apply" data-apply="학부모 상담">이 상담 신청하기 →</a>
       </div>
       <div class="price-card featured">
         <span class="badge">검사로 시작하기</span>
@@ -519,6 +572,7 @@
         <div class="time">⏱ 80분</div>
         <div class="amount">90,000<small>원</small><em>검사비 별도</em></div>
         <ul><li>검사 실시 후 결과 해석</li><li>흥미·성격 기반 진로 방향</li><li>적합 학과·직업 탐색</li></ul>
+        <a class="price-apply" href="#apply" data-apply="STRONG·MBTI 검사 + 해석 상담">이 상담 신청하기 →</a>
       </div>
       <div class="price-card">
         
@@ -526,6 +580,7 @@
         <div class="time">⏱ 대상·시간에 맞춰 구성</div>
         <div class="amount">별도 문의</div>
         <ul><li>진로 · 인성 · 학습 분야</li><li>학생·학부모 대상</li><li>카카오톡·전화로 문의</li></ul>
+        <a class="price-apply" href="#apply" data-apply="학교·기관 강의 문의">이 상담 신청하기 →</a>
       </div>
     </div>
     <ul class="price-notes">
@@ -533,6 +588,131 @@
       <li>자세한 비용은 카카오톡 문의 또는 전화로 안내해 드립니다.</li>
       <li>다회기 패키지 및 학생 할인 여부는 별도 문의해 주세요.</li>
     </ul>
+  </div>
+</section>
+
+<!-- 상담 신청 -->
+<section id="apply" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">APPLY</div>
+      <h2>상담 신청</h2>
+      <p>아래 내용을 남겨 주시면 확인 후 연락드려 일정과 방식을 안내해 드립니다.</p>
+    </div>
+
+    <form class="apply" id="applyForm" novalidate>
+      <div class="apply-grid">
+        <label class="f">
+          <span>신청하시는 분 <i>*</i></span>
+          <select name="신청자" required>
+            <option value="">선택해 주세요</option>
+            <option>학생 본인</option>
+            <option>학부모</option>
+            <option>대학생·성인 본인</option>
+            <option>학교·기관 담당자</option>
+          </select>
+        </label>
+        <label class="f">
+          <span>상담 대상 학년 <i>*</i></span>
+          <select name="대상학년" required>
+            <option value="">선택해 주세요</option>
+            <option>중학생</option>
+            <option>고1</option>
+            <option>고2</option>
+            <option>고3·N수생</option>
+            <option>대학생</option>
+            <option>졸업생·사회초년생</option>
+            <option>학부모 본인</option>
+            <option>기타</option>
+          </select>
+        </label>
+        <label class="f">
+          <span>상담 분야 <i>*</i></span>
+          <select name="상담분야" id="fField" required>
+            <option value="">선택해 주세요</option>
+            <option>진로·진학 컨설팅</option>
+            <option>취업·자소서·면접 코칭</option>
+            <option>심리·관계 상담</option>
+            <option>학부모 상담</option>
+            <option>STRONG·MBTI 검사 + 해석 상담</option>
+            <option>학교·기관 강의 문의</option>
+            <option>아직 잘 모르겠어요</option>
+          </select>
+        </label>
+        <label class="f">
+          <span>희망 상담 방식</span>
+          <select name="희망방식">
+            <option>상담 시 협의</option>
+            <option>대면</option>
+            <option>비대면(온라인·전화)</option>
+          </select>
+        </label>
+        <label class="f">
+          <span>이름 <i>*</i></span>
+          <input type="text" name="이름" required maxlength="20" placeholder="예) 홍길동">
+        </label>
+        <label class="f">
+          <span>연락처 <i>*</i></span>
+          <input type="tel" name="연락처" required inputmode="tel" maxlength="13" placeholder="010-0000-0000">
+        </label>
+        <label class="f">
+          <span>이메일 (선택)</span>
+          <input type="email" name="email" maxlength="60" placeholder="답장을 메일로 받고 싶을 때">
+        </label>
+        <label class="f">
+          <span>연락받기 편한 방법</span>
+          <select name="연락방법">
+            <option>전화</option>
+            <option>문자</option>
+            <option>카카오톡</option>
+            <option>이메일</option>
+          </select>
+        </label>
+        <label class="f wide">
+          <span>연락 가능한 요일·시간 (선택)</span>
+          <input type="text" name="연락가능시간" maxlength="60" placeholder="예) 평일 저녁 7시 이후, 주말 오전">
+        </label>
+        <label class="f wide">
+          <span>지금 가장 큰 고민 <i>*</i></span>
+          <textarea name="고민내용" required rows="5" maxlength="1500" placeholder="예) 고2 아이가 하고 싶은 게 없다고 해서 과목 선택이 걱정돼요. 아이와 대화도 잘 안 돼요."></textarea>
+        </label>
+      </div>
+
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="consent">
+        <label class="chk"><input type="checkbox" name="개인정보동의" id="fAgree" value="동의함" required> <b>[필수]</b> 개인정보 수집·이용에 동의합니다.</label>
+        <details>
+          <summary>내용 보기</summary>
+          <ul>
+            <li><b>수집 항목</b>: 이름, 연락처, 이메일(선택), 상담 대상 학년, 상담 분야와 고민 내용</li>
+            <li><b>이용 목적</b>: 상담 신청 확인, 연락, 일정·비용 안내</li>
+            <li><b>보유 기간</b>: 상담 문의 처리 후 1년 이내 파기 (상담을 진행하는 경우 상담 기록 보관 기준을 따름)</li>
+            <li><b>전달 방식</b>: 신청 내용은 메일 전송 서비스(FormSubmit)를 거쳐 미래온 성장연구소 메일로 전달됩니다.</li>
+            <li>동의하지 않으실 수 있으며, 이 경우 카카오톡이나 전화로 문의해 주세요.</li>
+            <li>만 14세 미만 학생은 보호자가 신청해 주세요.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="apply-actions">
+        <button type="submit" class="btn btn-apply" id="fSubmit">📝 상담 신청하기</button>
+        <span class="apply-note">신청 후 영업일 기준 1~2일 안에 연락드립니다.</span>
+      </div>
+      <p class="apply-msg" id="fMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="apply-done" id="applyDone" hidden>
+      <div class="done-ico">✅</div>
+      <h3 id="doneTitle">상담 신청이 접수되었습니다</h3>
+      <p id="doneText">확인 후 남겨 주신 연락처로 연락드리겠습니다.<br>더 빠른 답변이 필요하시면 카카오톡으로도 보내 주세요.</p>
+      <div class="hero-btns">
+        <button type="button" class="btn btn-kakao" id="fKakao">💬 신청 내용 복사하고 카카오톡 열기</button>
+        <a class="btn btn-line" href="tel:01068664205">📞 010-6866-4205</a>
+      </div>
+      <p class="apply-note" id="copyNote">버튼을 누르면 신청 내용이 복사됩니다. 카카오톡 채팅창에 붙여 넣기만 하시면 돼요.</p>
+      <textarea id="fSummary" readonly rows="8" hidden></textarea>
+    </div>
   </div>
 </section>
 
@@ -602,6 +782,7 @@
       <h2>혼자 고민하지 마세요.<br>방향은 함께 찾으면 됩니다.</h2>
       <p>대상과 고민을 간단히 남겨 주시면 확인 후 안내해 드립니다.</p>
       <div class="hero-btns">
+        <a class="btn btn-apply" href="#apply">📝 상담 신청서 작성</a>
         <a class="btn btn-kakao" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">💬 카카오톡 상담 문의</a>
         <a class="btn btn-ghost" href="tel:01068664205">📞 010-6866-4205</a>
         <a class="btn btn-ghost" href="https://blog.naver.com/curireport" target="_blank" rel="noopener">📝 블로그 글 보러가기</a>
@@ -633,6 +814,111 @@
 
 <script>
   document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+</script>
+<script>
+  // 상담 신청: FormSubmit으로 메일 전송 + 카카오톡 붙여넣기용 요약
+  (function () {
+    var ENDPOINT = 'https://formsubmit.co/ajax/heimish7@naver.com';
+    var KAKAO_CHAT = 'https://pf.kakao.com/_xhDTPX/chat';
+    var form = document.getElementById('applyForm');
+    var msg = document.getElementById('fMsg');
+    var btn = document.getElementById('fSubmit');
+    var done = document.getElementById('applyDone');
+    var summaryBox = document.getElementById('fSummary');
+    var summary = '';
+
+    // 연락처 자동 하이픈
+    var tel = form.querySelector('[name="연락처"]');
+    tel.addEventListener('input', function () {
+      var d = tel.value.replace(/\D/g, '').slice(0, 11);
+      tel.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    });
+
+    // 비용 카드 등에서 #apply?분야 로 들어오면 분야 미리 선택
+    document.querySelectorAll('[data-apply]').forEach(function (a) {
+      a.addEventListener('click', function () { document.getElementById('fField').value = a.getAttribute('data-apply'); });
+    });
+
+    function fields() {
+      var out = [];
+      form.querySelectorAll('select, input, textarea').forEach(function (el) {
+        if (!el.name || el.name === '_honey' || el.type === 'checkbox') return;
+        out.push([el.name === 'email' ? '이메일' : el.name, el.value.trim()]);
+      });
+      return out;
+    }
+
+    function makeSummary(list) {
+      var lines = ['[미래온 성장연구소 상담 신청]'];
+      list.forEach(function (kv) { if (kv[1]) lines.push('■ ' + kv[0] + ': ' + kv[1]); });
+      return lines.join('\n');
+    }
+
+    function validate() {
+      var ok = true, first = null;
+      form.querySelectorAll('[required]').forEach(function (el) {
+        var bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+        if (el.name === '연락처' && el.value.replace(/\D/g, '').length < 9) bad = true;
+        (el.type === 'checkbox' ? el.parentNode : el).classList.toggle('bad', bad);
+        if (bad && !first) first = el;
+        if (bad) ok = false;
+      });
+      var em = form.querySelector('[name="email"]');
+      if (em.value && !/^\S+@\S+\.\S+$/.test(em.value)) { em.classList.add('bad'); ok = false; first = first || em; }
+      else em.classList.remove('bad');
+      if (first) first.focus();
+      return ok;
+    }
+
+    function showDone(sent) {
+      form.hidden = true; done.hidden = false;
+      if (!sent) {
+        document.getElementById('doneTitle').textContent = '메일 전송에 실패했어요';
+        document.getElementById('doneText').innerHTML = '번거로우시겠지만 아래 버튼으로 신청 내용을 복사해<br>카카오톡으로 보내 주시거나 전화로 연락해 주세요.';
+      }
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.textContent = '';
+      if (form._honey.value) return;
+      if (!validate()) { msg.textContent = '* 표시된 항목을 모두 입력하고 개인정보 수집·이용에 동의해 주세요.'; return; }
+      var list = fields();
+      summary = makeSummary(list);
+      summaryBox.value = summary;
+      var data = {};
+      list.forEach(function (kv) {
+        if (kv[0] === '이메일') { if (kv[1]) data.email = kv[1]; return; }  // 빈 값이면 회신 주소로 쓰이지 않도록 뺌
+        data[kv[0]] = kv[1] || '-';
+      });
+      data['개인정보동의'] = '동의함';
+      data._subject = '[미래온 상담 신청] ' + data['이름'] + ' / ' + data['상담분야'];
+      data._template = 'table';
+      data._captcha = 'false';
+      btn.disabled = true; btn.textContent = '보내는 중...';
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { showDone(String(j.success) === 'true'); })
+        .catch(function () { showDone(false); })
+        .finally(function () { btn.disabled = false; btn.textContent = '📝 상담 신청하기'; });
+    });
+
+    document.getElementById('fKakao').addEventListener('click', function () {
+      var opened = window.open(KAKAO_CHAT, '_blank');
+      var note = document.getElementById('copyNote');
+      function fallback() {
+        summaryBox.hidden = false; summaryBox.focus(); summaryBox.select();
+        note.textContent = '자동 복사가 안 되어 아래에 신청 내용을 띄웠어요. 길게 눌러 복사한 뒤 카카오톡에 붙여 넣어 주세요.';
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(summary).then(function () {
+          note.textContent = '✅ 신청 내용이 복사되었어요. 카카오톡 채팅창에 붙여 넣어 보내 주세요.';
+        }, fallback);
+      } else { fallback(); }
+      if (!opened) location.href = KAKAO_CHAT;
+    });
+  })();
 </script>
 </body>
 </html>
