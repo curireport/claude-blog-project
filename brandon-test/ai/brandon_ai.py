@@ -375,12 +375,23 @@ def main():
     if args.dry_run:
         print(f"\n[dry-run] API를 호출하지 않았어요. 통계는 {out / 'facts.json'}에 저장했어요.")
         return
+    anthropic, client = make_client()
+    try:  # 대화를 보내기 전에 로그인 상태만 확인 (모델 정보 조회, 요금 없음)
+        client.models.retrieve(MAIN_MODEL)
+    except TypeError:
+        sys.exit("\nAPI 로그인 정보가 없어요. 이 창에서 아래처럼 키를 넣은 뒤 다시 실행해 주세요.\n"
+                 '  PowerShell:  $env:ANTHROPIC_API_KEY="sk-ant-..."\n'
+                 "  명령 프롬프트: set ANTHROPIC_API_KEY=sk-ant-...")
+    except anthropic.AuthenticationError:
+        sys.exit("\nAPI 키가 올바르지 않아요. Claude Console에서 키를 다시 확인해 주세요.")
+    except anthropic.APIConnectionError:
+        sys.exit("\nAnthropic 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.")
+
     if not args.yes:
         ok = input("\n대화 내용이 Anthropic API로 전송돼요. 진행할까요? (y/N) ").strip().lower()
         if ok != "y":
             return print("취소했어요.")
 
-    anthropic, client = make_client()
     notes_path = out / "notes.json"
     notes = json.loads(notes_path.read_text(encoding="utf-8")) if notes_path.exists() else {}
     todo = [p for p in parts if p["label"] not in notes]
