@@ -3,9 +3,9 @@
 <title>대입 입결 자료집 | 미래온 성장연구소</title>
 <meta name="description" content="수능 백분위만 넣으면 150여 개 대학 2026학년도 입결과 비교해 안정·적정·소신·도전을 알려 주는 무료 자료집. 미래온 성장연구소 제공.">
 <meta property="og:title" content="대입 입결 자료집 (무료) | 미래온 성장연구소">
-<meta property="og:description" content="수능 백분위로 150여 개 대학 입결 비교 · 안정/적정/소신/도전 판정 · 1.0.16">
+<meta property="og:description" content="수능 백분위로 150여 개 대학 입결 비교 · 안정/적정/소신/도전 판정 · 1.0.17">
 <meta property="og:url" content="https://curireport.github.io/claude-blog-project/ipgyeol/"><meta property="og:type" content="website">
-<meta name="app-version" content="1.0.16">
+<meta name="app-version" content="1.0.17">
 <style>
 /* Layout: 수능 OMR 답안지 느낌. 왼쪽(모바일은 위) 내 성적 카드, 오른쪽 학과별 입결 카드 목록 */
 :root{
@@ -172,9 +172,9 @@ a.btn{display:inline-block;color:var(--ink)}a.btn.primary{color:#fff}
       <p>학교·학과를 검색하고 내 성적을 넣으면 지난 입시결과와 비교해 지원 수준을 보여줍니다.</p>
       <p class="srcline">자료: 어디가 및 각 대학 발표 자료 (전형마다 출처를 따로 적어 두었어요)</p>
     </div>
-    <span class="yr">웹 버전 1.0.16</span>
+    <span class="yr">웹 버전 1.0.17</span>
   </header>
-  <div class="verbar"><span>지금 보는 버전 <b>1.0.16</b></span><span>자료 업데이트 <b>2026.12.12</b></span><span>2026학년도 입시결과 · 정시 3개년(2024~2026)</span><span>이 주소는 항상 최신 버전으로 바뀌어요</span></div>
+  <div class="verbar"><span>지금 보는 버전 <b>1.0.17</b></span><span>자료 업데이트 <b>2026.12.16</b></span><span>2026학년도 입시결과 · 정시 3개년(2024~2026)</span><span>이 주소는 항상 최신 버전으로 바뀌어요</span></div>
   <div class="caution" role="note"><b>⚠ 참고용 자료입니다.</b> 판정은 지난해 합격자 성적과 단순 비교한 결과라 합격·불합격을 보장하지 않아요. 올해 모집인원·경쟁률·반영방법이 달라질 수 있으니, 원서를 쓰기 전에는 꼭 <b>대학 입학처 모집요강과 환산점수 계산기</b>로 다시 확인하세요.</div>
 
   <div class="actbar"><button class="btn primary" id="shareBtn" data-gc="share" type="button">친구·부모님께 보내기</button><button class="btn" id="consultBtn" data-gc="kakao-actbar" type="button">미래온 정시 상담 받기</button></div>
@@ -250,14 +250,14 @@ a.btn{display:inline-block;color:var(--ink)}a.btn.primary{color:#fff}
       <ul><li>정시 가·나·다군 원서 조합 상담 (대학별 환산점수 함께 검토)</li><li>수시 학생부 분석·전형 선택 상담</li><li>학교·기관 진로 강의, 학부모 설명회</li></ul>
       <div class="cbtns"><a class="btn primary" data-gc="kakao-footer" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">카카오톡 채널로 상담 문의</a><a class="btn" data-gc="blog-footer" href="https://blog.naver.com/curireport" target="_blank" rel="noopener">네이버 블로그에서 입시 정보 보기</a></div>
       <div class="caution sm"><b>⚠ 이 자료집은 상담·진학 준비를 돕는 참고용입니다.</b> 판정 결과만으로 지원을 결정하지 마시고, 대학 모집요강과 입학처 자료를 꼭 함께 확인하세요.</div>
-      <div class="ver">대입 입결 자료집 웹 버전 1.0.16 · 자료 업데이트 2026.12.12 · https://curireport.github.io/claude-blog-project/ipgyeol/<br>토스 앱·안드로이드 앱과 버전이 다를 수 있어요. 버전 번호가 높을수록 최신이에요.</div>
+      <div class="ver">대입 입결 자료집 웹 버전 1.0.17 · 자료 업데이트 2026.12.16 · https://curireport.github.io/claude-blog-project/ipgyeol/<br>토스 앱·안드로이드 앱과 버전이 다를 수 있어요. 버전 번호가 높을수록 최신이에요.</div>
     </footer>
     </main>
   </div>
 </div>
 <nav class="dock" aria-label="상담"><a class="p" data-gc="kakao-dock" href="https://pf.kakao.com/_xhDTPX" target="_blank" rel="noopener">카톡 상담 문의</a><a data-gc="blog-dock" href="https://blog.naver.com/curireport" target="_blank" rel="noopener">미래온 블로그</a></nav>
 
-<script src="data.js?v=1.0.16"></script>
+<script src="data.js?v=1.0.17"></script>
 <script>
 (function(){
 "use strict";
@@ -582,6 +582,8 @@ function flagRows(rs){
     if(L.s){if(vals.some(v=>v<=1.0)){r.flag="컷이 1.0 이하로 적혀 있어 원문 값이 잘못됐을 수 있어요.";continue}
       if(vals.some(v=>v>9)){r.flag="내신 등급이 9를 넘어 원문 값이 잘못됐을 수 있어요.";continue}}
     else if(vals.some(v=>v<=0||v>100)){r.flag="백분위가 0~100을 벗어나 원문 값이 잘못됐을 수 있어요.";continue}
+    else if(vals.some(v=>v<=5)){r.flag="백분위 컷이 5 이하로 적혀 있어요. 어디가에 성적이 공개되지 않아 1 같은 표시값이 들어간 것으로 보여요.";continue}
+    else if(r._ph){r.flag="원문 환산점수·경쟁률이 9999로 적혀 있어요. 어디가에 성적이 공개되지 않아 99 같은 표시값이 들어간 것으로 보여요.";continue}
     if(L.mid!=null&&L.off!=null&&r.b50==="50%컷"){const d=L.s?L.mid-L.off:L.off-L.mid;
       if(d>=(L.s?1.5:15)&&!/실기|실적/.test((r.kind||"")+(r.name||""))){if(hwInvOk(r))r._hwForce=1;else{r.flag=`50%컷(${fmt(L.mid,L.s?2:1)})이 70%컷(${fmt(L.off,L.s?2:1)})보다 성적이 크게 낮게 적혀 있어 원문 값이 잘못됐거나 열이 바뀌었을 수 있어요.`;continue}}}
     r._main=L.off??L.low??L.mid;
@@ -599,6 +601,7 @@ function normalize(o){
   {const ss=r.track==="수시";r.b50=(ss?r.g50:r.p50)==null?"":(basisOf(r.note,"50")||"50%컷");r.b70=(ss?r.g70:r.p70)==null?"":(basisOf(r.note,"70")||"70%컷");r.flag=""}
   if(r.year==null)r.year=2026;
   r.isSample=!!o.isSample;
+  if(r.track==="정시"&&((r.comp!=null&&r.comp>=9999)||/9999/.test(r.note||""))){r._ph=1;if(r.comp!=null&&r.comp>=9999)r.comp=null}
   if(o.hw!=null)r.hw=o.hw;if(o.pf)r.pf=o.pf;if(o.y3)r.y3=o.y3;
   r.region=regionOf(r.univ,r.dept);r.qual=qualOf(r.name)||(/\(지역인재\)/.test(r.dept)?"지역인재":"");r.camp=!KOOK.has(r.univ)||!CAMP.some(([p])=>r.dept.includes(p));
   r._u=r.univ.toLowerCase();if(o.fx)r.fx=1;
